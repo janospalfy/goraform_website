@@ -2,10 +2,41 @@
 
 Responsive React website for Goraform, implemented from the selected Website
 frames in the connected Figma file. The landing page uses the selected desktop
-frame and its mobile layout; `/gyartas` follows the supplied manufacturing
-subpage frame. `/referenciak` follows that subpage structure and deliberately
+frame and its mobile layout; `/gyartas` and `/referenciak` share the supplied
+subpage template (Figma node `548:4287`). `/referenciak` deliberately
 retains the placeholder heading and copy from Figma until approved content is
 available.
+
+The header stays at the top while scrolling. The full navigation is shown from
+1320px; narrower viewports use the scrollable mobile menu. Content cards grow
+with their text instead of clipping it to the Figma frame height.
+The header is transparent at the top and becomes compact with a subtly translucent,
+blurred background after scrolling (80px on desktop, 72px below 1320px). A fixed-height spacer
+preserves the page layout during this change.
+Section links keep their hover styling while their section is active, including
+when scrolling manually.
+Cross-page section links scroll to their target after React mounts and fonts
+settle. The decorative building stays anchored to the hero bottom and moves
+further into view on smaller screens.
+Below 1320px the building uses the faded mobile treatment. The teal background
+ends with the hero rather than a fixed-height layer, avoiding an empty strip
+below the image.
+From 1320px the hero subtitle returns to its original position beside the heading;
+below that it stays directly beneath the heading.
+Accordion groups start closed, following Figma node `487:3237` on the landing
+page. Only one item per group can be open; opening and closing animate, with
+hover and keyboard-focus feedback. Reduced-motion preferences are respected.
+The card background uses nine-slice scaling of the existing SVG so its cut
+corner stays fixed during expansion.
+Accordion icons align with the title's lower edge; descriptions retain their
+own spacing below the trigger at every breakpoint.
+Closed items use the plus icon; open items use the Figma down-left arrow at every
+viewport size.
+The card's top edge and trigger stay in place while its description expands
+downward, including the first card in the two-column landing layout.
+The icon occupies a fixed grid track so toggling cannot rewrap the title.
+Only the content row height animates; closed content becomes hidden after the
+collapse finishes.
 
 ## Technologies
 

@@ -1,5 +1,6 @@
 import ContactSection from '../components/sections/ContactSection';
 import Accordion from '../components/ui/Accordion';
+import { assets } from '../lib/assets';
 
 type SubpageKind = 'manufacturing' | 'references';
 
@@ -48,14 +49,22 @@ const manufacturingFeatures = [
 ];
 
 function Subpage({ kind }: SubpageProps) {
+  const [openTitle, setOpenTitle] = useState<string | null>(null);
   const content = pageContent[kind];
   const isPlaceholder = kind === 'references';
 
   return (
     <main className="subpage">
       <section className="subpage-hero">
+        <img
+          className="subpage-hero__linework"
+          src={assets.shapeUnion}
+          alt=""
+          width="740"
+          height="777"
+          aria-hidden="true"
+        />
         <div className="container">
-          <p className="eyebrow">{content.eyebrow}</p>
           <h1>{content.title}</h1>
           <p className="subpage-hero__lead">{content.lead}</p>
         </div>
@@ -64,7 +73,7 @@ function Subpage({ kind }: SubpageProps) {
       <section className="subpage-content section">
         <div className="container">
           <div className="subpage-content__intro">
-            <p className="eyebrow">szemöldök tartalom</p>
+            <p className="eyebrow">{content.eyebrow}</p>
             <h2>
               Mérnöki innováció — A valós piaci tapasztalatokra és a
               kivitelezési költségek radikális csökkentésére tervezett moduláris
@@ -86,11 +95,16 @@ function Subpage({ kind }: SubpageProps) {
           ) : (
             <>
               <div className="subpage-accordions">
-                {manufacturingFeatures.map((feature, index) => (
+                {manufacturingFeatures.map((feature) => (
                   <Accordion
                     key={feature.title}
                     title={feature.title}
-                    defaultOpen={index === 0}
+                    open={openTitle === feature.title}
+                    onToggle={() =>
+                      setOpenTitle((current) =>
+                        current === feature.title ? null : feature.title,
+                      )
+                    }
                   >
                     {feature.text}
                   </Accordion>
@@ -115,3 +129,4 @@ function Subpage({ kind }: SubpageProps) {
 }
 
 export default Subpage;
+import { useState } from 'react';

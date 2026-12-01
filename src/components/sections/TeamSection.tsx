@@ -12,7 +12,6 @@ const leaders = [
     name: 'Sopronyi Gábor',
     role: 'Műszaki és helyszíni szolgáltatások igazgatója (DFS)',
     description: 'Logisztika és helyszíni operáció szakmai vezetője.',
-    portrait: assets.portraitTwo,
   },
   {
     name: 'Hévizi Gábor',
@@ -24,6 +23,7 @@ const leaders = [
     name: 'Nguyen Trong Hoang Nguyen',
     role: 'Fejlesztési igazgató (CTO)',
     description: 'Műszaki innovációk és digitális rendszerek fejlesztése.',
+    portrait: assets.portraitTwo,
   },
   {
     name: 'Cseh András',
@@ -38,7 +38,9 @@ function TeamSection() {
     <section className="team section" aria-labelledby="team-title">
       <div className="container">
         <div className="section-marker">
-          <span aria-hidden="true">↗</span>
+          <span className="section-marker__icon" aria-hidden="true">
+            <img src={assets.partnerSymbol} alt="" width="23" height="23" />
+          </span>
           <h2 id="team-title">Vezetőség és kulcsszakértők</h2>
         </div>
         <div className="team__grid">

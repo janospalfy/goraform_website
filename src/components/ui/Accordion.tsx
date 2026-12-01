@@ -1,24 +1,21 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { assets } from '../../lib/assets';
 
 interface AccordionProps {
   title: string;
   children: string;
-  defaultOpen?: boolean;
+  open: boolean;
+  onToggle: () => void;
 }
 
-function Accordion({ title, children, defaultOpen = false }: AccordionProps) {
-  const [open, setOpen] = useState(defaultOpen);
+function Accordion({ title, children, open, onToggle }: AccordionProps) {
   const panelId = useId();
 
   return (
     <article className={`accordion${open ? ' is-open' : ''}`}>
-      <img
+      <div
         className="accordion__background"
-        src={open ? assets.dropdownCardOpen : assets.dropdownCardClosed}
-        alt=""
-        width="615"
-        height={open ? '246' : '126'}
+        style={{ borderImageSource: `url("${assets.dropdownCardClosed}")` }}
         aria-hidden="true"
       />
       <h3 className="accordion__heading">
@@ -27,13 +24,13 @@ function Accordion({ title, children, defaultOpen = false }: AccordionProps) {
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
-          onClick={() => setOpen((current) => !current)}
+          onClick={onToggle}
         >
           <span>{title}</span>
           <picture className="accordion__icon" aria-hidden="true">
             <source
               media="(max-width: 800px)"
-              srcSet={assets.mobileDropdownIcon}
+              srcSet={open ? assets.dropdownOpen : assets.mobileDropdownIcon}
             />
             <img
               src={open ? assets.dropdownOpen : assets.dropdownPlus}
@@ -44,8 +41,17 @@ function Accordion({ title, children, defaultOpen = false }: AccordionProps) {
           </picture>
         </button>
       </h3>
-      <div className="accordion__panel" id={panelId} hidden={!open}>
-        <p>{children}</p>
+      <div
+        className="accordion__content"
+        id={panelId}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="accordion__content-inner">
+          <div className="accordion__panel">
+            <p>{children}</p>
+          </div>
+        </div>
       </div>
     </article>
   );

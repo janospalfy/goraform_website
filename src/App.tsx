@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import SiteFooter from './components/layout/SiteFooter';
 import SiteHeader from './components/layout/SiteHeader';
 import LandingPage from './pages/LandingPage';
@@ -10,6 +11,24 @@ function App() {
   const isLanding = path === '/';
   const isManufacturing = path === '/gyartas';
   const isReferences = path === '/referenciak';
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+
+    let cancelled = false;
+    const targetId = window.location.hash.slice(1);
+    void document.fonts.ready.then(() => {
+      if (!cancelled) {
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const page = isLanding ? (
     <LandingPage />
@@ -35,11 +54,19 @@ function App() {
   });
 
   return (
-    <>
+    <div
+      className={
+        isLanding
+          ? 'landing-shell'
+          : isManufacturing || isReferences
+            ? 'subpage-shell'
+            : 'site-shell'
+      }
+    >
       <SiteHeader />
       {page}
       <SiteFooter />
-    </>
+    </div>
   );
 }
 

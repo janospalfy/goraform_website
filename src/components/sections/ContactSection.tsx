@@ -1,14 +1,13 @@
-import { Building2, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { assets } from '../../lib/assets';
 import { getContactFormConfig } from '../../lib/contact-config';
 
 const details = [
-  { label: 'GORAFORM Kft.', icon: Building2 },
-  { label: 'info@goraform.hu', icon: Mail, href: 'mailto:info@goraform.hu' },
-  { label: '+36 (30) 123-4567', icon: Phone, href: 'tel:+36301234567' },
-  { label: 'Magyarország', icon: MapPin },
+  { label: 'GORAFORM Kft.' },
+  { label: 'info@goraform.hu', href: 'mailto:info@goraform.hu' },
+  { label: '+36 (30) 123-4567', href: 'tel:+36301234567' },
+  { label: 'Magyarország' },
 ];
 
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
@@ -74,9 +73,6 @@ function ContactSection() {
 
   return (
     <section className="contact section" id="kapcsolat">
-      <picture className="contact__shape" aria-hidden="true">
-        <img src={assets.shapeUnion} alt="" width="740" height="777" />
-      </picture>
       <div className="container contact__grid">
         <div className="contact__info">
           <p className="eyebrow">Kapcsolatfelvétel</p>
@@ -87,10 +83,10 @@ function ContactSection() {
             előkészítésében.
           </p>
           <ul className="contact__details">
-            {details.map(({ label, icon: Icon, href }) => (
+            {details.map(({ label, href }) => (
               <li key={label}>
-                <span className="contact__icon">
-                  <Icon aria-hidden="true" />
+                <span className="contact__icon" aria-hidden="true">
+                  <img src={assets.arrowIcon} alt="" width="15" height="15" />
                 </span>
                 {href ? <a href={href}>{label}</a> : <span>{label}</span>}
               </li>
@@ -193,7 +189,6 @@ function ContactSection() {
               disabled={!config.enabled || submitState === 'submitting'}
               type="submit"
             >
-              <span>{submitState === 'submitting' ? 'küldés…' : 'küldés'}</span>
               <picture className="contact-form__submit-icon">
                 <source
                   media="(max-width: 800px)"
@@ -201,6 +196,7 @@ function ContactSection() {
                 />
                 <img src={assets.submitIcon} alt="" width="13" height="13" />
               </picture>
+              <span>{submitState === 'submitting' ? 'küldés…' : 'küldés'}</span>
             </button>
             {submitState === 'success' ? (
               <p className="contact-form__feedback" role="status">

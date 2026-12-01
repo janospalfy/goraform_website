@@ -10,21 +10,18 @@ function SiteFooter() {
           aria-label="Goraform – főoldal"
         >
           <img
-            className="site-footer__symbol"
-            src={assets.footerWordmark}
-            alt=""
-            width="129"
-            height="137"
-          />
-          <img
-            className="site-footer__wordmark"
-            src={assets.footerMark}
+            className="site-footer__logo"
+            src={assets.goraformLogo}
             alt="GORAFORM"
-            width="534"
-            height="59"
+            width="683"
+            height="139"
           />
         </a>
-        <p>Copyright © GORAFORM 2026 minden jog fenntartva.</p>
+        <p>
+          Copyright © <span>GORAFORM</span> 2026
+          <br />
+          minden jog fenntartva.
+        </p>
       </div>
     </footer>
   );

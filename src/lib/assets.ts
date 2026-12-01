@@ -8,19 +8,16 @@ import dropdownPlus from '../assets/figma/dropdown-plus.svg';
 import featureCard from '../assets/figma/feature-card.svg';
 import featureIcon from '../assets/figma/feature-icon.svg';
 import heroBackground from '../assets/figma/hero-background.svg';
-import footerWordmark from '../assets/figma/footer-wordmark.svg';
-import footerMark from '../assets/figma/footer-mark.svg';
+import goraformLogo from '../assets/figma/goraform_logo.svg';
 import goraformSlipform from '../assets/figma/goraform-slipform-optimized.png';
 import mobileDropdownIcon from '../assets/figma/mobile-dropdown-icon.svg';
 import mobileLinework from '../assets/figma/mobile-linework.svg';
-import mobileLogoMark from '../assets/figma/mobile-logo-mark.svg';
-import mobileLogoWordmark from '../assets/figma/mobile-logo-wordmark.svg';
+import mobileMenuIcon from '../assets/figma/mobile-menu-icon.svg';
 import mobileSectionShape from '../assets/figma/mobile-section-shape.svg';
 import mobileSubmitIcon from '../assets/figma/mobile-submit-icon.svg';
+import mobileContactSymbol from '../assets/figma/mobile-contact-symbol.svg';
 import mobileTeamPlaceholder from '../assets/figma/mobile-form-field.svg';
 import arrowIcon from '../assets/figma/arrow-icon.svg';
-import logoMark from '../assets/figma/logo-mark.svg';
-import logoWordmark from '../assets/figma/logo-wordmark.svg';
 import partnerSymbol from '../assets/figma/partner-symbol.svg';
 import portraitOne from '../assets/figma/portrait-1.png';
 import portraitTwo from '../assets/figma/portrait-2.png';
@@ -40,19 +37,16 @@ export const assets = {
   featureCard,
   featureIcon,
   heroBackground,
-  footerWordmark,
-  footerMark,
+  goraformLogo,
   goraformSlipform,
   mobileDropdownIcon,
   mobileLinework,
-  mobileLogoMark,
-  mobileLogoWordmark,
+  mobileMenuIcon,
   mobileSectionShape,
   mobileSubmitIcon,
+  mobileContactSymbol,
   mobileTeamPlaceholder,
   arrowIcon,
-  logoMark,
-  logoWordmark,
   partnerSymbol,
   portraitOne,
   portraitTwo,

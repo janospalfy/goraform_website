@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { assets } from '../../lib/assets';
 import Accordion from '../ui/Accordion';
 
@@ -37,8 +38,11 @@ const specifications = [
 ];
 
 function TechnologySection() {
+  const [openTitle, setOpenTitle] = useState<string | null>(null);
+
   return (
     <section className="technology section" id="technologia">
+      <div className="technology__vertical-beam" aria-hidden="true" />
       <div className="container">
         <div className="technology__layout">
           <div className="technology__intro">
@@ -60,11 +64,16 @@ function TechnologySection() {
           />
 
           <div className="technology__accordions">
-            {features.map((feature, index) => (
+            {features.map((feature) => (
               <Accordion
                 key={feature.title}
                 title={feature.title}
-                defaultOpen={index === 0}
+                open={openTitle === feature.title}
+                onToggle={() =>
+                  setOpenTitle((current) =>
+                    current === feature.title ? null : feature.title,
+                  )
+                }
               >
                 {feature.description}
               </Accordion>
@@ -102,12 +111,7 @@ function TechnologySection() {
             {specifications.map((specification) => (
               <li key={specification}>
                 <span className="technical-card__check">
-                  <img
-                    src={assets.partnerSymbol}
-                    alt=""
-                    width="23"
-                    height="23"
-                  />
+                  <img src={assets.arrowIcon} alt="" width="23" height="23" />
                 </span>
                 {specification}
               </li>

@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/gyartas",
+      "destination": "/"
+    },
+    {
+      "source": "/referenciak",
+      "destination": "/"
+    }
+  ]
+}
