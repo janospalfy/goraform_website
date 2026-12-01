@@ -12,6 +12,28 @@ import useScrollReveal from './hooks/useScrollReveal';
 function App() {
   useScrollReveal();
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoaderFontReady, setIsLoaderFontReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    void document.fonts.load('18px Mattone', 'GORAFORM').then(
+      (fonts) => {
+        if (fonts.length === 0) {
+          console.error('The loader font could not be found.');
+        } else if (!cancelled) {
+          setIsLoaderFontReady(true);
+        }
+      },
+      (error: unknown) => {
+        console.error('The loader font could not be loaded.', error);
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
@@ -156,7 +178,12 @@ function App() {
           <span />
           <span />
         </span>
-        <span className="page-loader__wordmark">GORAFORM</span>
+        <span
+          className="page-loader__wordmark"
+          style={{ visibility: isLoaderFontReady ? 'visible' : 'hidden' }}
+        >
+          GORAFORM
+        </span>
       </div>
     </div>
   );
