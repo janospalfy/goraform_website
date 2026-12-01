@@ -1,13 +1,16 @@
 import { Menu, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { assets } from '../../lib/assets';
 import { navigationItems } from '../../lib/site';
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 0);
+  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const headerRef = useRef<HTMLElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const pendingAnchorRef = useRef<string | null>(null);
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const isLanding = path === '/';
   const isDark = isLanding || path === '/gyartas' || path === '/referenciak';
@@ -26,7 +29,14 @@ function SiteHeader() {
       : [];
 
     function handleScroll() {
-      setScrolled(window.scrollY > 0);
+      if (headerRef.current) {
+        const headerHeight = parseFloat(
+          getComputedStyle(headerRef.current).getPropertyValue(
+            '--site-header-initial-height',
+          ),
+        );
+        setScrolled(window.scrollY >= headerHeight);
+      }
       if (!isLanding) return;
 
       const activationLine = parseFloat(
@@ -65,6 +75,7 @@ function SiteHeader() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    Lenis.get(document.documentElement)?.stop();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -84,8 +95,47 @@ function SiteHeader() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
       desktopQuery.removeEventListener('change', handleDesktopChange);
+      Lenis.get(document.documentElement)?.start();
     };
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (menuOpen || !pendingAnchorRef.current) return;
+
+    const hash = pendingAnchorRef.current;
+    pendingAnchorRef.current = null;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash);
+    }
+    const lenis = Lenis.get(document.documentElement);
+    if (lenis) {
+      lenis.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: 'instant' });
+    }
+  }, [menuOpen]);
+
+  function handleNavigationClick(event: MouseEvent<HTMLAnchorElement>) {
+    const hash = event.currentTarget.hash;
+    if (
+      isLanding &&
+      menuOpen &&
+      hash &&
+      Lenis.get(document.documentElement) &&
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      pendingAnchorRef.current = hash;
+    }
+    setMenuOpen(false);
+  }
 
   return (
     <>
@@ -94,6 +144,7 @@ function SiteHeader() {
         aria-hidden="true"
       />
       <header
+        ref={headerRef}
         className={`site-header${isDark ? ' site-header--dark' : ''}${scrolled ? ' is-scrolled' : ''}`}
       >
         <div className="site-header__inner">
@@ -138,13 +189,14 @@ function SiteHeader() {
 
           <div
             className={`site-header__navigation${menuOpen ? ' is-open' : ''}`}
+            data-lenis-prevent
           >
             <nav id="primary-navigation" aria-label="Fő navigáció">
               {navigationItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={handleNavigationClick}
                   aria-current={
                     item.href === path
                       ? 'page'
@@ -159,7 +211,7 @@ function SiteHeader() {
               <a
                 className="button button--outline site-header__contact"
                 href={isLanding ? '#kapcsolat' : '/#kapcsolat'}
-                onClick={() => setMenuOpen(false)}
+                onClick={handleNavigationClick}
                 aria-current={
                   activeSection === 'kapcsolat' ? 'location' : undefined
                 }

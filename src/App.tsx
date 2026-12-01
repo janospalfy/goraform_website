@@ -1,12 +1,68 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import Lenis from 'lenis';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SiteFooter from './components/layout/SiteFooter';
 import SiteHeader from './components/layout/SiteHeader';
 import LandingPage from './pages/LandingPage';
 import NotFoundPage from './pages/NotFoundPage';
 import Subpage from './pages/Subpage';
 import { usePageMeta } from './hooks/usePageMeta';
+import useScrollReveal from './hooks/useScrollReveal';
 
 function App() {
+  useScrollReveal();
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let lenis: Lenis | undefined;
+
+    const updateMotion = () => {
+      if (motion.matches && !lenis) {
+        lenis = new Lenis({
+          autoRaf: true,
+          anchors: true,
+          allowNestedScroll: true,
+          stopInertiaOnNavigate: true,
+        });
+        lenis.on('scroll', ScrollTrigger.update);
+        if (document.body.style.overflow === 'hidden') lenis.stop();
+      } else if (!motion.matches && lenis) {
+        lenis.destroy();
+        lenis = undefined;
+      }
+    };
+
+    updateMotion();
+    motion.addEventListener('change', updateMotion);
+    return () => {
+      motion.removeEventListener('change', updateMotion);
+      lenis?.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    let hideTimer: number | undefined;
+    const hideLoader = () => {
+      const delay = window.matchMedia('(prefers-reduced-motion: reduce)')
+        .matches
+        ? 0
+        : 400;
+      hideTimer = window.setTimeout(() => setIsLoading(false), delay);
+    };
+
+    if (document.readyState === 'complete') {
+      hideLoader();
+    } else {
+      window.addEventListener('load', hideLoader, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('load', hideLoader);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+    };
+  }, []);
+
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const isLanding = path === '/';
   const isManufacturing = path === '/gyartas';
@@ -16,17 +72,39 @@ function App() {
     if (!window.location.hash) return;
 
     let cancelled = false;
+    let frame = 0;
     const targetId = window.location.hash.slice(1);
-    void document.fonts.ready.then(() => {
+    const scrollToTarget = () => {
       if (!cancelled) {
-        document
-          .getElementById(targetId)
-          ?.scrollIntoView({ behavior: 'instant' });
+        const target = document.getElementById(targetId);
+        if (!target) return;
+
+        const lenis = Lenis.get(document.documentElement);
+        if (lenis) {
+          lenis.reset();
+          lenis.scrollTo(target, { immediate: true });
+        } else {
+          target.scrollIntoView({ behavior: 'instant' });
+        }
+      }
+    };
+    const scheduleScroll = () => {
+      frame = requestAnimationFrame(scrollToTarget);
+    };
+
+    void document.fonts.ready.then(() => {
+      if (cancelled) return;
+      if (document.readyState === 'complete') {
+        scheduleScroll();
+      } else {
+        window.addEventListener('load', scheduleScroll, { once: true });
       }
     });
 
     return () => {
       cancelled = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener('load', scheduleScroll);
     };
   }, []);
 
@@ -42,19 +120,20 @@ function App() {
 
   usePageMeta({
     title: isLanding
-      ? 'Goraform – Innovatív csúszózsalu technológia'
+      ? 'Goraform – Újgenerációs magasépítési technológia'
       : isManufacturing
         ? 'Gyártás – Goraform'
         : isReferences
           ? 'Referenciák – Goraform'
           : 'Az oldal nem található – Goraform',
     description: isLanding
-      ? 'Innovatív csúszózsalu technológia a modern építőiparban. Mérnöki megoldások magasbetonszerkezetek kivitelezéséhez.'
+      ? 'A GORAFORM moduláris acél csúszózsalu-egységei kimagasló időnyereséggel optimalizálják az ipari kivitelezést.'
       : 'A Goraform moduláris acél csúszózsalu-rendszerei és mérnöki megoldásai.',
   });
 
   return (
     <div
+      aria-busy={isLoading}
       className={
         isLanding
           ? 'landing-shell'
@@ -66,6 +145,19 @@ function App() {
       <SiteHeader />
       {page}
       <SiteFooter />
+      <div
+        aria-hidden={!isLoading}
+        aria-label="Az oldal betöltése"
+        className={`page-loader${isLoading ? '' : ' page-loader--hidden'}`}
+        role="status"
+      >
+        <span className="page-loader__symbol" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </span>
+        <span className="page-loader__wordmark">GORAFORM</span>
+      </div>
     </div>
   );
 }

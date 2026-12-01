@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { assets } from '../../lib/assets';
 import { getContactFormConfig } from '../../lib/contact-config';
 
@@ -95,12 +96,10 @@ function ContactSection() {
         </div>
 
         <div className="contact-card">
-          <img
+          <div
             className="contact-card__background"
-            src={assets.sectionShape}
-            alt=""
-            width="635"
-            height="605"
+            style={{ borderImageSource: `url("${assets.sectionShape}")` }}
+            aria-hidden="true"
           />
           <h3 className="contact-card__title">
             <img src={assets.contactPanel} alt="" width="23" height="23" />
@@ -189,13 +188,12 @@ function ContactSection() {
               disabled={!config.enabled || submitState === 'submitting'}
               type="submit"
             >
-              <picture className="contact-form__submit-icon">
-                <source
-                  media="(max-width: 800px)"
-                  srcSet={assets.mobileSubmitIcon}
-                />
-                <img src={assets.submitIcon} alt="" width="13" height="13" />
-              </picture>
+              <ArrowRight
+                className="contact-form__submit-arrow"
+                aria-hidden="true"
+                size={18}
+                strokeWidth={1.5}
+              />
               <span>{submitState === 'submitting' ? 'küldés…' : 'küldés'}</span>
             </button>
             {submitState === 'success' ? (

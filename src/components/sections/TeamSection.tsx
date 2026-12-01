@@ -6,7 +6,7 @@ const leaders = [
     role: 'Ügyvezető Igazgató & Alapító (CEO)',
     description:
       'Stratégiai irányítás, cégvezetés és a technológiai fejlesztési irányok meghatározása.',
-    portrait: assets.portraitOne,
+    portrait: assets.portraitForizsDaniel,
   },
   {
     name: 'Sopronyi Gábor',
@@ -18,18 +18,20 @@ const leaders = [
     role: 'Kivitelezési és Helyszíni Vezető',
     description:
       'A helyszíni daruzási, telepítési folyamatok és a csúsztatási fázis operatív vezetője.',
+    portrait: assets.portraitHeviziGabor,
   },
   {
     name: 'Nguyen Trong Hoang Nguyen',
     role: 'Fejlesztési igazgató (CTO)',
-    description: 'Műszaki innovációk és digitális rendszerek fejlesztése.',
-    portrait: assets.portraitTwo,
+    description: 'Műszaki rendszerek fejlesztése.',
+    portrait: assets.portraitNguyenTrongHoangNguyen,
   },
   {
     name: 'Cseh András',
     role: 'Gazdasági Szakértő',
     description:
       'Pénzügyi stratégia, gazdasági tervezés és kontrolling folyamatok szakértői támogatása.',
+    portrait: assets.portraitCsehAndras,
   },
 ];
 

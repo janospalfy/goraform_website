@@ -7,11 +7,14 @@ function CompanySection() {
         <div className="company__intro">
           <div>
             <p className="eyebrow">csapat és szakértelem</p>
-            <h2>A GORAFORM mögött álló mérnökcsapat</h2>
+            <h2>
+              A GORAFORM mögött álló csapat — Fejlesztőasztaltól a kész
+              szerkezetig
+            </h2>
             <p className="company__lead">
-              A mérnöki tervezéstől a helyszíni hidraulikus vezérlésig
-              elkötelezett szakemberek garantálják a precizitást és a sikeres
-              megvalósítást.
+              Egyesítjük a mérnöki innovációt és a kivitelezői tapasztalatot,
+              hogy gyorsabb, biztonságosabb és hatékonyabb csúszózsalus
+              megoldásokat adjunk az építőiparnak.
             </p>
           </div>
           <div className="company__guarantee">

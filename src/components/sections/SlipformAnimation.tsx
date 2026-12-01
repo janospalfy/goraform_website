@@ -1,0 +1,195 @@
+import { useEffect, useId, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { assets } from '../../lib/assets';
+
+gsap.registerPlugin(ScrollTrigger);
+
+function SlipformAnimation() {
+  const clipId = useId();
+  const productRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const coreRevealRef = useRef<SVGRectElement>(null);
+  const freshConcreteRef = useRef<SVGRectElement>(null);
+  const formworkRef = useRef<SVGImageElement>(null);
+
+  useEffect(() => {
+    const product = productRef.current;
+    const stage = stageRef.current;
+    const coreReveal = coreRevealRef.current;
+    const freshConcrete = freshConcreteRef.current;
+    const formwork = formworkRef.current;
+    if (!product || !stage || !coreReveal || !freshConcrete || !formwork) {
+      return;
+    }
+
+    const media = gsap.matchMedia();
+    media.add(
+      '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        const section = product.closest('.technology');
+        // Keep the core vertically centered as the illustration scales.
+        const stickyTop = () =>
+          Math.max(
+            0,
+            window.innerHeight - 770 + (943 - stage.offsetWidth) * 0.375,
+          );
+        const finalY = () =>
+          Math.max(
+            -600,
+            Math.min(250, ((100 - stickyTop()) * 1600) / stage.offsetWidth),
+          );
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: product,
+            start: () => `top ${stickyTop()}px`,
+            end: () => `+=${product.offsetHeight - stage.offsetHeight}`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+          defaults: { ease: 'none', duration: 1 },
+        });
+
+        timeline
+          .fromTo(formwork, { attr: { y: 300 } }, { attr: { y: finalY } }, 0)
+          .fromTo(
+            coreReveal,
+            { attr: { y: 650, height: 550 } },
+            { attr: { y: () => 350 + finalY(), height: () => 850 - finalY() } },
+            0,
+          )
+          .fromTo(
+            freshConcrete,
+            { attr: { y: 650 } },
+            { attr: { y: () => 350 + finalY() } },
+            0,
+          )
+          .fromTo(stage, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.84);
+
+        const refresh = gsap
+          .delayedCall(0.15, () => ScrollTrigger.refresh())
+          .pause();
+        const updateStickyTop = () => {
+          stage.style.setProperty('--slipform-sticky-top', `${stickyTop()}px`);
+          refresh.restart(true);
+        };
+        window.addEventListener('resize', updateStickyTop);
+        const revealContainer = product.closest<HTMLElement>('.container');
+        const refreshAfterReveal = (event: TransitionEvent) => {
+          if (
+            event.target === revealContainer &&
+            event.propertyName === 'transform'
+          ) {
+            refresh.restart(true);
+          }
+        };
+        revealContainer?.addEventListener('transitionend', refreshAfterReveal);
+        const observer =
+          section && typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(updateStickyTop)
+            : null;
+        if (section) observer?.observe(section);
+        observer?.observe(stage);
+        updateStickyTop();
+
+        return () => {
+          window.removeEventListener('resize', updateStickyTop);
+          revealContainer?.removeEventListener(
+            'transitionend',
+            refreshAfterReveal,
+          );
+          observer?.disconnect();
+          stage.style.removeProperty('--slipform-sticky-top');
+          refresh.kill();
+        };
+      },
+    );
+
+    return () => media.revert();
+  }, []);
+
+  return (
+    <div className="technology__product" ref={productRef}>
+      <div className="technology__product-stage" ref={stageRef}>
+        <svg
+          className="technology__product-art"
+          viewBox="0 0 1600 1800"
+          role="img"
+          aria-label="A Goraform moduláris acél csúszózsalu-rendszere az épülő betonszerkezeten"
+        >
+          <defs>
+            <linearGradient
+              id={`${clipId}-concrete`}
+              x1="0"
+              x2="1"
+              y1="0"
+              y2="0"
+            >
+              <stop offset="0" stopColor="#82958c" />
+              <stop offset="0.5" stopColor="#bdddd0" />
+              <stop offset="1" stopColor="#667770" />
+            </linearGradient>
+            <clipPath id={clipId}>
+              <rect
+                ref={coreRevealRef}
+                x="740"
+                y="650"
+                width="101"
+                height="550"
+              />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${clipId})`}>
+            <rect
+              x="767"
+              y="-250"
+              width="66"
+              height="1450"
+              fill={`url(#${clipId}-concrete)`}
+            />
+            <path
+              d="M767 100h66M767 350h66M767 600h66M767 850h66M767 1100h66"
+              fill="none"
+              stroke="#667770"
+              strokeOpacity=".22"
+              strokeWidth="2"
+            />
+            <path
+              d="M745 50h14M751 150h8M745 250h14M751 350h8M745 450h14M751 550h8M745 650h14M751 750h8M745 850h14M751 950h8M745 1050h14M751 1150h8"
+              fill="none"
+              stroke="#0e4243"
+              strokeOpacity=".45"
+              strokeWidth="2"
+            />
+            <rect
+              ref={freshConcreteRef}
+              x="767"
+              y="650"
+              width="66"
+              height="70"
+              fill="#e1eee7"
+              fillOpacity=".45"
+            />
+          </g>
+          <path
+            d="M742 1200h116"
+            fill="none"
+            stroke="#0e4243"
+            strokeOpacity=".45"
+            strokeWidth="2"
+          />
+          <image
+            ref={formworkRef}
+            href={assets.goraformSlipform}
+            x="0"
+            y="300"
+            width="1600"
+            height="900"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+export default SlipformAnimation;

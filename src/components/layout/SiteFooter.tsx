@@ -18,7 +18,7 @@ function SiteFooter() {
           />
         </a>
         <p>
-          Copyright © <span>GORAFORM</span> 2026
+          Copyright © <span>GORAFORM</span>&nbsp;2026
           <br />
           minden jog fenntartva.
         </p>

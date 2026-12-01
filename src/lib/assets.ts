@@ -13,17 +13,16 @@ import goraformSlipform from '../assets/figma/goraform-slipform-optimized.png';
 import mobileDropdownIcon from '../assets/figma/mobile-dropdown-icon.svg';
 import mobileLinework from '../assets/figma/mobile-linework.svg';
 import mobileMenuIcon from '../assets/figma/mobile-menu-icon.svg';
-import mobileSectionShape from '../assets/figma/mobile-section-shape.svg';
-import mobileSubmitIcon from '../assets/figma/mobile-submit-icon.svg';
 import mobileContactSymbol from '../assets/figma/mobile-contact-symbol.svg';
 import mobileTeamPlaceholder from '../assets/figma/mobile-form-field.svg';
 import arrowIcon from '../assets/figma/arrow-icon.svg';
 import partnerSymbol from '../assets/figma/partner-symbol.svg';
-import portraitOne from '../assets/figma/portrait-1.png';
-import portraitTwo from '../assets/figma/portrait-2.png';
+import portraitForizsDaniel from '../assets/figma/portrait-forizs-daniel.png';
+import portraitHeviziGabor from '../assets/figma/portrait-hevizi-gabor.png';
+import portraitNguyenTrongHoangNguyen from '../assets/figma/portrait-nguyen-trong-hoang-nguyen.png';
+import portraitCsehAndras from '../assets/figma/portrait-cseh-andras.png';
 import sectionShape from '../assets/figma/section-shape.svg';
 import teamPlaceholder from '../assets/figma/rectangle5610.svg';
-import submitIcon from '../assets/figma/submit-icon.svg';
 import shapeUnion from '../assets/figma/shape-union.svg';
 
 export const assets = {
@@ -42,16 +41,15 @@ export const assets = {
   mobileDropdownIcon,
   mobileLinework,
   mobileMenuIcon,
-  mobileSectionShape,
-  mobileSubmitIcon,
   mobileContactSymbol,
   mobileTeamPlaceholder,
   arrowIcon,
   partnerSymbol,
-  portraitOne,
-  portraitTwo,
+  portraitForizsDaniel,
+  portraitHeviziGabor,
+  portraitNguyenTrongHoangNguyen,
+  portraitCsehAndras,
   sectionShape,
   teamPlaceholder,
-  submitIcon,
   shapeUnion,
 };

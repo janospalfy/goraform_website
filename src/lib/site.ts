@@ -1,9 +1,9 @@
 export const navigationItems = [
   { label: 'Technológia', href: '/#technologia' },
-  { label: 'rólunk', href: '/#rolunk' },
-  { label: 'partnereink', href: '/#partnereink' },
   { label: 'referenciák', href: '/referenciak' },
   { label: 'gyártás', href: '/gyartas' },
+  { label: 'rólunk', href: '/#rolunk' },
+  { label: 'partnereink', href: '/#partnereink' },
 ] as const;
 
 export const companyDetails = [

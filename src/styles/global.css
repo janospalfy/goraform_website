@@ -98,6 +98,107 @@ img {
   padding-block: 112px;
 }
 
+.page-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--color-cream);
+  background: var(--color-teal);
+  opacity: 1;
+  transition:
+    opacity 300ms ease,
+    visibility 0s;
+}
+
+.page-loader--hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 300ms ease,
+    visibility 0s 300ms;
+}
+
+.page-loader__symbol {
+  display: flex;
+  height: 42px;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-loader__symbol span {
+  width: 10px;
+  background: var(--color-red);
+  animation: page-loader-pulse 900ms ease-in-out infinite;
+}
+
+.page-loader__symbol span:nth-child(1) {
+  height: 22px;
+  animation-delay: 0ms;
+}
+
+.page-loader__symbol span:nth-child(2) {
+  height: 34px;
+  animation-delay: 150ms;
+}
+
+.page-loader__symbol span:nth-child(3) {
+  height: 42px;
+  animation-delay: 300ms;
+}
+
+.page-loader__wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  letter-spacing: 0.18em;
+}
+
+@keyframes page-loader-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.75);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Opacity on a backdrop-filter ancestor prevents it from blurring outside the container. */
+.scroll-reveal:has(
+  :where(.hero__card-linework, .accordion__background, .technical-card, .company__guarantee, .company__story-background, .team-card, .partner-card, .contact-card__background)
+) {
+  opacity: 1;
+  visibility: hidden;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-reveal.is-visible:has(
+  :where(.hero__card-linework, .accordion__background, .technical-card, .company__guarantee, .company__story-background, .team-card, .partner-card, .contact-card__background)
+) {
+  visibility: visible;
+}
+
 .landing-shell,
 .subpage-shell {
   position: relative;
@@ -108,10 +209,10 @@ img {
 .eyebrow {
   margin: 0;
   color: var(--color-red);
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 1.12px;
+  line-height: 1;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -207,13 +308,30 @@ h2 {
   background: var(--color-teal);
 }
 
+.landing-shell .site-header-spacer--dark {
+  display: none;
+}
+
 .site-header {
-  position: fixed;
+  --site-header-initial-height: 142px;
+
+  position: absolute;
   top: 0;
   left: 0;
   z-index: 40;
   width: 100%;
   background: transparent;
+}
+
+.site-header.is-scrolled {
+  position: fixed;
+  animation: header-appear 120ms ease-out;
+}
+
+@keyframes header-appear {
+  from {
+    opacity: 0;
+  }
 }
 
 .site-header::before {
@@ -231,6 +349,8 @@ h2 {
 }
 
 .site-header--dark {
+  --site-header-initial-height: 171px;
+
   color: var(--color-sand);
   background: transparent;
 }
@@ -259,9 +379,6 @@ h2 {
   justify-content: space-between;
   gap: 32px;
   margin-inline: auto;
-  transition:
-    min-height 180ms ease,
-    padding-block 180ms ease;
 }
 
 .site-header.is-scrolled .site-header__inner {
@@ -362,9 +479,9 @@ h2 {
 
 .hero {
   position: relative;
-  min-height: 663px;
+  min-height: 834px;
   overflow: visible;
-  padding-block: 78px 64px;
+  padding-block: 249px 64px;
   color: var(--color-sand);
   background: var(--color-teal);
 }
@@ -384,7 +501,6 @@ h2 {
 .hero__artwork {
   position: absolute;
   inset: 0;
-  top: -171px;
   overflow: clip;
   pointer-events: none;
 }
@@ -418,7 +534,7 @@ h2 {
   font-family: var(--font-heading);
   font-size: 24px;
   letter-spacing: 0.48px;
-  line-height: 1.35;
+  line-height: 1.15;
 }
 
 .hero__visual {
@@ -473,7 +589,7 @@ h2 {
   flex-direction: column;
   justify-content: flex-start;
   gap: 28px;
-  padding: 35px 5px 35px 40px;
+  padding: 35px 32px 35px 40px;
   color: var(--color-teal);
   background: transparent;
 }
@@ -524,15 +640,14 @@ h2 {
   inset: 0;
   z-index: 0;
   width: 100%;
-  height: auto;
-  opacity: 1;
-  pointer-events: none;
-}
-
-.hero__card-linework img {
-  width: 100%;
   height: 100%;
-  object-fit: fill;
+  border: solid transparent;
+  border-width: 56px 56px 30px 30px;
+  border-image-slice: 56 56 30 30 fill;
+  border-image-repeat: stretch;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), calc(100% - 56px) 100%, 0 100%);
+  pointer-events: none;
+  transform: scaleY(-1);
 }
 
 .technology {
@@ -566,28 +681,58 @@ h2 {
   line-height: 1.14;
 }
 
+.technology__column:not(.technology__column--accordions) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.technology__column--accordions {
+  grid-column: 2;
+  grid-row: 1;
+}
+
 .technology__product {
   position: absolute;
-  top: 75px;
-  right: -410px;
-  z-index: 1;
-  width: 420px;
+  top: -97px;
+  left: calc(100% - 401px);
+  width: 943px;
   max-width: none;
-  height: 1030px;
-  object-fit: cover;
-  object-position: center;
+  height: calc(100% + 400px);
+  overflow: clip;
   pointer-events: none;
 }
 
-.technology__accordions {
-  display: contents;
+.technology__product-stage {
+  width: 943px;
+  height: 1060.875px;
 }
 
-.technology__accordions > .accordion:first-child {
-  margin-top: 120px;
+.technology__product-art {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.technology__accordions > .accordion {
+.technology__column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.technology__column--accordions > .technology__slot {
+  display: flex;
+  height: 246px;
+  align-items: flex-end;
+}
+
+.technology__slot > .accordion {
+  align-self: flex-end;
+  width: 100%;
+}
+
+.technology__column > .accordion,
+.technology__slot > .accordion {
   z-index: 2;
 }
 
@@ -609,6 +754,10 @@ h2 {
   border-image-slice: 54 54 20 20 fill;
   border-image-repeat: stretch;
   pointer-events: none;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  clip-path: polygon(0 0, calc(100% - 53px) 0, 100% 53px, 100% 100%, 0 100%);
   transition: filter 180ms ease;
 }
 
@@ -678,8 +827,9 @@ h2 {
 .accordion__trigger span {
   max-width: 450px;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
-  line-height: 1.22;
+  font-size: clamp(18px, 1.67vw, 22px);
+  letter-spacing: 0.44px;
+  line-height: 1.3;
 }
 
 .accordion__trigger svg {
@@ -721,8 +871,8 @@ h2 {
 .accordion__panel p {
   max-width: 570px;
   margin-bottom: 0;
-  font-size: 0.78rem;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
 .technical-card {
@@ -735,8 +885,11 @@ h2 {
   margin-top: 22px;
   overflow: hidden;
   padding: 36px 48px;
+  border-radius: 20px;
   color: var(--color-teal);
-  background: var(--color-peach);
+  background: transparent;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .technical-card__background {
@@ -762,15 +915,16 @@ h2 {
 .technical-card__copy h3 {
   margin-bottom: 16px;
   color: var(--color-teal);
-  font-size: 1.15rem;
-  line-height: 1.2;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+  line-height: 1.3;
 }
 
 .technical-card__copy p {
   min-height: 110px;
   margin-bottom: 0;
-  font-size: 0.72rem;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
 .technical-card__specs {
@@ -787,7 +941,10 @@ h2 {
   gap: 12px;
   border-bottom: 1px solid rgba(14, 66, 67, 0.15);
   padding-block: 7px;
-  font-size: 0.72rem;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 0.32px;
+  line-height: 1.3;
 }
 
 .technical-card__specs li:last-child {
@@ -837,8 +994,9 @@ h2 {
 .company__lead {
   max-width: 600px;
   margin-bottom: 0;
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: clamp(16px, 1.52vw, 20px);
+  letter-spacing: 0.2px;
+  line-height: 1.35;
 }
 
 .company__guarantee {
@@ -846,8 +1004,10 @@ h2 {
   grid-template-columns: 52px minmax(0, 1fr);
   align-items: center;
   gap: 14px 24px;
+  border: 1px solid var(--color-sand);
+  border-radius: 20px;
   padding: 28px 30px;
-  background: var(--color-peach);
+  background: rgba(228, 92, 65, 0.1);
 }
 
 .company__guarantee img {
@@ -857,14 +1017,16 @@ h2 {
 
 .company__guarantee h3 {
   margin-bottom: 0;
-  font-size: 1.08rem;
+  font-size: clamp(18px, 1.67vw, 22px);
+  letter-spacing: 0.44px;
+  line-height: 1.2;
 }
 
 .company__guarantee p {
-  grid-column: 2;
+  grid-column: 1 / -1;
   margin-bottom: 0;
-  font-size: 0.76rem;
-  line-height: 1.7;
+  font-size: clamp(16px, 1.52vw, 20px);
+  line-height: 1.35;
 }
 
 .company__story {
@@ -885,15 +1047,26 @@ h2 {
   z-index: 0;
   width: 100%;
   height: 100%;
+  border-radius: 20px;
   pointer-events: none;
+}
+
+.hero__card-linework,
+.company__guarantee,
+.company__story-background,
+.team-card,
+.partner-card {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .company__story p {
   position: relative;
   z-index: 1;
   margin-bottom: 0;
-  font-size: 0.78rem;
-  line-height: 1.55;
+  font-size: clamp(16px, 1.52vw, 20px);
+  letter-spacing: 0.2px;
+  line-height: 1.35;
 }
 
 .team {
@@ -936,13 +1109,20 @@ h2 {
 }
 
 .team-card {
+  display: flex;
   min-height: 335px;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: 14px;
   padding: 20px;
-  background: var(--color-mint);
+  background: rgba(189, 221, 208, 0.65);
 }
 
 .team-card__identity {
-  min-height: 218px;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .team-card__portrait,
@@ -958,22 +1138,24 @@ h2 {
 }
 
 .team-card h3 {
-  margin-bottom: 8px;
-  font-size: 0.9rem;
+  margin-bottom: 6px;
+  font-size: clamp(17px, 1.52vw, 20px);
+  letter-spacing: 0.4px;
   line-height: 1.2;
 }
 
 .team-card__role {
   margin-bottom: 0;
-  color: var(--color-red);
-  font-size: 0.7rem;
-  line-height: 1.45;
+  color: var(--color-teal);
+  font-size: 17px;
+  line-height: 1.3;
 }
 
 .team-card__description {
   margin-bottom: 0;
-  font-size: 0.7rem;
-  line-height: 1.55;
+  color: rgba(14, 66, 67, 0.75);
+  font-size: 14px;
+  line-height: 1.35;
 }
 
 .partners {
@@ -1003,7 +1185,6 @@ h2 {
 .partners__shape--right {
   right: -150px;
   left: auto;
-  transform: scaleX(-1);
 }
 
 .partners .container {
@@ -1038,30 +1219,34 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 14px;
+  border-radius: 20px;
   padding: 24px 18px;
-  background: var(--color-peach);
+  background: rgba(228, 92, 65, 0.1);
   text-align: center;
 }
 
 .partner-card h3 {
   margin-bottom: 0;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.52vw, 20px);
   font-weight: 500;
-  line-height: 1.35;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
 }
 
 .partner-card p {
   margin-bottom: 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .contact {
   position: relative;
   overflow: hidden;
   padding-block: 120px;
-  background: var(--color-peach);
+  background: rgba(228, 92, 65, 0.1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .contact__grid {
@@ -1086,8 +1271,8 @@ h2 {
 .contact__lead {
   max-width: 520px;
   margin-bottom: 36px;
-  font-size: 0.82rem;
-  line-height: 1.7;
+  font-size: clamp(16px, 1.52vw, 20px);
+  line-height: 1.35;
 }
 
 .contact__details {
@@ -1103,7 +1288,10 @@ h2 {
   min-height: 48px;
   align-items: center;
   gap: 16px;
-  font-size: 0.9rem;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  letter-spacing: 0.36px;
+  line-height: 1.3;
 }
 
 .contact__icon {
@@ -1137,6 +1325,11 @@ h2 {
   inset: 0;
   width: 100%;
   height: 100%;
+  border: solid transparent;
+  border-width: 54px 54px 20px 20px;
+  border-image-slice: 54 54 20 20 fill;
+  border-image-repeat: stretch;
+  clip-path: polygon(0 0, calc(100% - 53px) 0, 100% 53px, 100% 100%, 0 100%);
   pointer-events: none;
 }
 
@@ -1185,12 +1378,12 @@ h2 {
   display: block;
   width: 100%;
   min-height: 44px;
-  border: 0;
-  border-radius: 2px;
+  border: 1px solid rgba(14, 66, 67, 0.2);
+  border-radius: 6px;
   padding: 11px 12px;
   color: var(--color-teal);
   background: var(--color-sand);
-  font-size: 0.82rem;
+  font-size: 16px;
 }
 
 .contact-form textarea {
@@ -1235,18 +1428,27 @@ h2 {
 
 .contact-form__submit {
   width: fit-content;
-  min-width: 122px;
-  margin-top: 6px;
-  text-transform: lowercase;
+  min-width: 130px;
+  min-height: 44px;
+  margin-top: 0;
+  gap: 10px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: var(--color-sand);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 1.12px;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .contact-form__submit:disabled {
   opacity: 1;
 }
 
-.contact-form__submit img {
-  width: 13px;
-  height: auto;
+.contact-form__submit-arrow {
+  flex: 0 0 18px;
 }
 
 .contact-form__feedback {
@@ -1291,9 +1493,17 @@ h2 {
 .site-footer__inner p {
   max-width: 310px;
   margin-bottom: 0;
-  font-size: 0.75rem;
-  line-height: 1.5;
+  color: var(--color-mint);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 1.12px;
+  line-height: 1.3;
   text-align: right;
+  text-transform: uppercase;
+}
+
+.site-footer__inner p span {
+  color: var(--color-red);
 }
 
 .subpage-hero {
@@ -1419,24 +1629,32 @@ h2 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-@media (max-width: 1100px) {
-  .team__grid {
+@media (max-width: 1399px) {
+  .team__grid,
+  .partners__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .team-card {
     min-height: 300px;
   }
+}
 
-  .team-card__identity {
-    min-height: 190px;
+@media (max-width: 1319px) {
+  .technical-card {
+    grid-template-columns: 1fr;
   }
 
-  .technology__product {
-    top: 120px;
-    right: -120px;
-    width: 360px;
-    height: 900px;
+  .technical-card__copy p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  @media (max-width: 900px) {
+    .technology__product {
+      display: none;
+    }
   }
 
   .contact__grid {
@@ -1462,13 +1680,18 @@ h2 {
   .accordion {
     min-height: 0;
     border: 0;
+    border-radius: 20px;
     background: rgba(189, 221, 208, 0.65);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    clip-path: polygon(0 0, calc(100% - 53px) 0, 100% 53px, 100% 100%, 0 100%);
   }
 
   .partners__shape {
-    top: -65px;
-    left: -65px;
+    top: 27px;
+    left: var(--landing-side-margin);
     width: 524px;
+    opacity: 1;
   }
 
   .partners__shape--right {
@@ -1479,6 +1702,11 @@ h2 {
 @media (width < 1320px) {
   html {
     scroll-padding-top: 100px;
+  }
+
+  .site-header,
+  .site-header--dark {
+    --site-header-initial-height: 100px;
   }
 
   .site-header-spacer {
@@ -1537,16 +1765,26 @@ h2 {
     position: fixed;
     inset: 0;
     z-index: 0;
-    display: none;
+    visibility: hidden;
     overflow-y: auto;
     padding: 173px 38px 40px;
     background: rgba(14, 66, 67, 0.93);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 260ms ease,
+      visibility 0s linear 260ms;
   }
 
   .site-header__navigation.is-open {
-    display: block;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transition:
+      opacity 260ms ease,
+      visibility 0s;
   }
 
   .site-header__navigation nav {
@@ -1555,6 +1793,12 @@ h2 {
     align-items: stretch;
     gap: 42px;
     margin-inline: auto;
+    transform: translateY(-12px);
+    transition: transform 260ms ease;
+  }
+
+  .site-header__navigation.is-open nav {
+    transform: translateY(0);
   }
 
   .site-header__navigation nav > a:not(.button) {
@@ -1567,14 +1811,6 @@ h2 {
     line-height: 1.15;
     text-transform: uppercase;
     white-space: normal;
-  }
-
-  .site-header__navigation nav > a:not(.button)::after {
-    display: none;
-  }
-
-  .site-header__navigation nav > a[aria-current]::after {
-    display: block;
   }
 
   .site-header__contact {
@@ -1592,8 +1828,9 @@ h2 {
     text-transform: uppercase;
   }
 
-  .hero__artwork {
-    top: -100px;
+  .hero {
+    min-height: 763px;
+    padding-top: 178px;
   }
 
   .hero__visual {
@@ -1604,29 +1841,11 @@ h2 {
 @media (max-width: 800px) {
   .hero {
     min-height: 0;
-    padding-block: 28px 56px;
+    padding-block: 128px 56px;
   }
 
-  .hero__linework {
-    top: 60px;
-    right: -170px;
-    width: 550px;
-    transform: none;
-    opacity: 0.08;
-  }
-
-  .hero__visual {
-    right: -48px;
-    bottom: 0;
-    width: 72vw;
-    height: 620px;
-  }
-
-  .hero__visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transform: none;
+  .hero__artwork {
+    display: none;
   }
 
   .hero__copy {
@@ -1651,7 +1870,7 @@ h2 {
 
   .hero__card {
     min-height: 0;
-    padding: 28px 24px 24px;
+    padding: 28px 32px 24px 24px;
   }
 
   .hero__card h2 {
@@ -1662,7 +1881,8 @@ h2 {
   }
 
   .hero__card-description {
-    gap: 14px;
+    align-items: flex-start;
+    gap: 24px;
   }
 
   .hero__card-description p {
@@ -1674,7 +1894,10 @@ h2 {
   }
 
   .technology__layout {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    clip-path: none;
   }
 
   .technology__intro {
@@ -1690,33 +1913,33 @@ h2 {
     font-size: clamp(1.65rem, 5vw, 2.15rem);
   }
 
-  .technology__product {
-    position: static;
-    display: block;
-    width: min(100%, 620px);
-    max-width: 100%;
-    height: auto;
-    margin: 28px auto;
-    object-fit: contain;
+  .technology__column,
+  .technology__column--accordions > .technology__slot {
+    display: contents;
   }
 
-  .technology__accordions {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .technology__intro {
+    order: 0;
   }
 
-  .technology__accordions > .accordion:first-child {
-    margin-top: 0;
+  .technology__column:not(.technology__column--accordions) > .accordion {
+    order: calc(var(--accordion-index) + 1);
+    width: auto;
+  }
+
+  .technology__slot > .accordion {
+    order: 3;
+    width: auto;
+  }
+
+  .technology__column--accordions > .accordion {
+    order: calc(var(--accordion-index) + 3);
+    width: auto;
   }
 
   .accordion__trigger {
     min-height: 78px;
-    padding: 19px 20px;
-  }
-
-  .accordion__trigger span {
-    font-size: 1.08rem;
+    padding: 19px 32px 19px 20px;
   }
 
   .accordion__panel {
@@ -1734,6 +1957,10 @@ h2 {
   .technical-card__copy {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .technical-card__copy p {
+    min-height: 0;
   }
 
   .technical-card__background {
@@ -1771,26 +1998,13 @@ h2 {
     padding: 16px;
   }
 
-  .team-card__identity {
-    min-height: 190px;
-  }
-
-  .team-card h3 {
-    font-size: 0.98rem;
-  }
-
-  .team-card__role,
-  .team-card__description {
-    font-size: 0.72rem;
-  }
-
   .partners {
     padding-block: 72px;
   }
 
   .partners__intro {
     margin-bottom: 36px;
-    text-align: left;
+    text-align: center;
   }
 
   .partners__intro .eyebrow {
@@ -1802,16 +2016,17 @@ h2 {
   }
 
   .partner-card {
-    min-height: 116px;
-    padding: 18px 12px;
+    min-height: 97px;
+    gap: 10px;
+    padding: 16px 8px;
   }
 
   .partner-card h3 {
-    font-size: 0.9rem;
+    font-size: 18px;
   }
 
   .partner-card p {
-    font-size: 0.7rem;
+    font-size: 14px;
   }
 
   .contact__grid {
@@ -1821,7 +2036,30 @@ h2 {
 
   .contact-card {
     min-height: 0;
-    padding: 32px 24px;
+    padding: 20px;
+  }
+
+  .contact-card__title {
+    align-items: flex-start;
+    gap: 29px;
+    margin-bottom: 30px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .contact-form {
+    gap: 12px;
+  }
+
+  .contact-form input:not([type='checkbox']) {
+    min-height: 52px;
+    padding: 14px;
+    line-height: 22px;
+  }
+
+  .contact-form textarea {
+    min-height: 171px;
+    padding: 14px;
   }
 
   .site-footer__inner {
@@ -1894,13 +2132,7 @@ h2 {
   }
 
   .hero {
-    padding-top: 30px;
-  }
-
-  .hero__visual {
-    right: -24px;
-    width: 100vw;
-    height: 560px;
+    padding-top: 130px;
   }
 
   .hero h1 {
@@ -1908,15 +2140,11 @@ h2 {
   }
 
   .hero__card {
-    padding: 24px 20px;
+    padding: 24px 32px 24px 20px;
   }
 
   .hero__card h2 {
     max-width: min(340px, 100%);
-  }
-
-  .hero__card-description {
-    gap: 12px;
   }
 
   .hero__card-description > img {
@@ -1933,43 +2161,22 @@ h2 {
     font-size: 1.85rem;
   }
 
-  .technology__product {
-    width: calc(100% + 24px);
-    max-width: none;
-    height: auto;
-    margin-inline: -12px;
-    object-fit: contain;
-  }
-
   .accordion__trigger {
     min-height: 72px;
     gap: 12px;
-    padding: 17px 16px;
-  }
-
-  .accordion__trigger span {
-    font-size: 0.98rem;
+    padding: 17px 32px 17px 16px;
   }
 
   .accordion__panel {
     padding: 16px 16px 18px;
   }
 
-  .accordion__panel p {
-    font-size: 0.8rem;
-  }
-
   .technical-card {
     padding: 28px 20px;
   }
 
-  .technical-card__copy h3 {
-    font-size: 1.5rem;
-  }
-
   .technical-card__specs li {
     align-items: flex-start;
-    font-size: 0.78rem;
   }
 
   .company__guarantee {
@@ -1984,10 +2191,6 @@ h2 {
 
   .company__guarantee h3 {
     font-size: 1.15rem;
-  }
-
-  .company__guarantee p {
-    font-size: 0.8rem;
   }
 
   .section-marker {
@@ -2007,10 +2210,6 @@ h2 {
     padding: 13px;
   }
 
-  .team-card__identity {
-    min-height: 183px;
-  }
-
   .team-card__portrait,
   .team-card__portrait-placeholder {
     width: 83px;
@@ -2020,43 +2219,66 @@ h2 {
   .team-card__identity picture {
     display: block;
     width: 83px;
-    height: 83px;
-  }
-
-  .team-card h3 {
-    font-size: 0.9rem;
-  }
-
-  .team-card__role,
-  .team-card__description {
-    font-size: 0.68rem;
   }
 
   .partners__grid {
     gap: 8px;
   }
 
-  .partner-card {
-    min-height: 110px;
-    gap: 10px;
-    padding: 14px 8px;
-  }
-
-  .contact-card {
-    padding: 26px 18px;
-  }
-
-  .contact-card__title {
-    gap: 12px;
-    font-size: 1.12rem;
-  }
-
-  .contact__details li {
-    font-size: 0.82rem;
-  }
-
   .subpage-placeholder {
     padding-top: 32px;
+  }
+}
+
+@media (max-width: 450px) {
+  .team__grid,
+  .partners__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .hero__card-description {
+    gap: 12px;
+  }
+
+}
+
+@media (min-width: 801px) and (max-width: 1494px) {
+  .technology__column,
+  .technology__column--accordions > .technology__slot {
+    display: contents;
+  }
+
+  .technology__intro {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+  }
+
+  .technology__slot > .accordion {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .technology__column:not(.technology__column--accordions) > .accordion {
+    grid-column: 1;
+  }
+
+  .technology__column--accordions > .accordion {
+    grid-column: 2;
+  }
+
+  .technology__column > .accordion:nth-of-type(1) {
+    grid-row: 2;
+  }
+
+  .technology__column > .accordion:nth-of-type(2) {
+    grid-row: 3;
   }
 }
 
@@ -2066,6 +2288,32 @@ h2 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .site-header__navigation,
+  .site-header__navigation nav {
+    transition: none;
+  }
+
+  .site-header.is-scrolled {
+    animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    visibility: visible;
+  }
+
+  .technology__product-stage {
+    position: static;
+  }
+
+  .page-loader,
+  .page-loader__symbol span {
+    animation: none;
+    transition: none;
   }
 }
 
@@ -2098,19 +2346,19 @@ h2 {
   }
 
   .site-header__navigation nav > a:not(.button):nth-child(2) {
-    width: 75px;
-  }
-
-  .site-header__navigation nav > a:not(.button):nth-child(3) {
-    width: 128px;
-  }
-
-  .site-header__navigation nav > a:not(.button):nth-child(4) {
     width: 126px;
   }
 
-  .site-header__navigation nav > a:not(.button):nth-child(5) {
+  .site-header__navigation nav > a:not(.button):nth-child(3) {
     width: 84px;
+  }
+
+  .site-header__navigation nav > a:not(.button):nth-child(4) {
+    width: 75px;
+  }
+
+  .site-header__navigation nav > a:not(.button):nth-child(5) {
+    width: 128px;
   }
 
   .site-header__contact {
@@ -2125,14 +2373,24 @@ h2 {
   }
 
   .hero__visual {
-    right: clamp(-160px, calc((100% - 1700px) / 2 - 9.94px), -9.94px);
+    top: -81px;
+    right: calc((100% - 1700px) / 2);
+    bottom: auto;
+    width: 644px;
+    height: 966px;
+  }
+
+  .hero__visual img {
+    width: 100%;
+    height: 100%;
+    transform: none;
   }
 
   .hero__copy {
     display: grid;
     max-width: none;
     grid-template-columns: 812px minmax(0, 1fr);
-    column-gap: 111px;
+    column-gap: 75px;
   }
 
   .hero h1 {
@@ -2144,7 +2402,7 @@ h2 {
     grid-column: 2;
     grid-row: 1;
     align-self: start;
-    width: 303px;
+    width: 377px;
     margin-top: 2px;
     margin-bottom: 0;
   }
@@ -2166,7 +2424,7 @@ h2 {
 
   .technology__layout {
     grid-template-columns: 615px 615px;
-    gap: 14px 10px;
+    gap: 10px;
   }
 
   .technology__intro {
@@ -2189,34 +2447,14 @@ h2 {
     line-height: 1.2;
   }
 
-  .technology__product {
-    top: 80px;
-    right: -542px;
-    z-index: 1;
-    width: 943px;
-    height: 530px;
-    object-fit: cover;
+  .technology__column--accordions > .technology__slot {
+    height: 258px;
   }
 
-  .technology__vertical-beam {
-    position: absolute;
-    top: 392px;
-    left: calc((100% - 1700px) / 2 + 1521px);
-    z-index: 0;
-    display: block;
-    width: 39px;
-    height: 833px;
-    background: linear-gradient(to bottom, #bdddd0, #667770);
-    pointer-events: none;
-  }
-
-  .technology__accordions > .accordion {
+  .technology__column > .accordion {
     width: 615px;
   }
 
-  .technology__accordions > .accordion:first-child {
-    margin-top: 132px;
-  }
   .accordion {
     min-height: 126px;
   }
@@ -2643,29 +2881,6 @@ h2 {
     color: rgba(14, 66, 67, 0.65);
   }
 
-  .contact-form__submit {
-    width: 122.497px;
-    min-width: 122.497px;
-    height: 36px;
-    min-height: 36px;
-    margin-top: 0;
-    border: 0;
-    gap: 10px;
-    border-radius: 6px;
-    padding: 9.95px 10px;
-    font-family: var(--font-heading);
-    font-size: 14px;
-    letter-spacing: 1.12px;
-    line-height: 1.15;
-    text-transform: uppercase;
-  }
-
-  .contact-form__submit-icon img {
-    width: 15.497px;
-    height: 15.497px;
-    max-width: none;
-  }
-
   .site-footer__inner {
     width: 1238px;
     min-height: 296px;
@@ -2688,16 +2903,195 @@ h2 {
   .site-footer__inner p {
     width: 307px;
     max-width: none;
-    color: var(--color-mint);
-    font-family: var(--font-heading);
-    font-size: 14px;
-    letter-spacing: 1.12px;
-    line-height: 1.3;
-    text-transform: uppercase;
     white-space: nowrap;
   }
+}
 
-  .site-footer__inner p span {
-    color: var(--color-red);
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .technology > .scroll-reveal.is-visible {
+    transform: none;
   }
+
+  .technology__product {
+    z-index: 1;
+    height: calc(100% + 400px + 100vh);
+    overflow: visible;
+  }
+
+  .technical-card,
+  .company > .container,
+  .team > .container,
+  .partners > .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .technology__product-stage {
+    position: sticky;
+    top: var(--slipform-sticky-top, max(0px, calc(100vh - 770px)));
+    height: 1px;
+  }
+
+  .technology__product-art {
+    height: 1060.875px;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1494px) {
+  .technology__product {
+    left: calc(100% + 70.5px - 38.0242%);
+    width: 76.0484%;
+  }
+
+  .technology__product-stage {
+    width: 100%;
+  }
+
+  .technology__product-art {
+    height: auto;
+  }
+
+}
+
+@media (min-width: 801px) and (max-width: 1319px) {
+  .hero__card-description {
+    gap: clamp(24px, 8vw, 100px);
+  }
+
+  .partners {
+    overflow: visible;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1699px) {
+  .partners__shape {
+    top: auto;
+    bottom: -7.5294vw;
+    left: -8.2353vw;
+    width: 43.5294vw;
+    opacity: 1;
+  }
+
+  .partners__shape--right {
+    right: -11.2353vw;
+    left: auto;
+  }
+}
+
+@media (min-width: 1320px) and (max-width: 1494px) {
+  .site-header__navigation nav {
+    width: auto;
+    gap: clamp(15px, calc(10vw - 117px), 32px);
+  }
+
+  .hero__copy {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .hero__aside {
+    width: auto;
+  }
+
+  .technology__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology__intro h2 {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .technology__column > .accordion {
+    width: 100%;
+  }
+
+  .accordion__trigger {
+    width: auto;
+  }
+
+  .accordion__trigger span {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .technical-card {
+    grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    gap: 38px;
+    padding: 36px 48px;
+  }
+
+  .technical-card__copy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .company__intro,
+  .company__story {
+    width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 0;
+  }
+
+  .company__guarantee p,
+  .team-card h3 {
+    width: auto;
+  }
+
+  .company__story-background {
+    left: 0;
+    width: 100%;
+  }
+
+  .contact__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 48px;
+  }
+
+  .contact__info h2,
+  .contact__lead {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .contact-card {
+    width: 100%;
+  }
+
+  .contact-form input:not([type='checkbox']) {
+    width: min(421px, 100%);
+  }
+
+  .site-footer__brand {
+    width: auto;
+    flex: 0 1 55%;
+  }
+
+  .site-footer__logo {
+    height: auto;
+    max-width: 100%;
+  }
+}
+
+.landing-shell {
+  --landing-side-margin: clamp(20px, calc(12vw - 20px), 120px);
+}
+
+.landing-shell .container,
+.landing-shell .site-header__inner,
+.landing-shell .site-footer__inner {
+  width: min(
+    var(--container-width),
+    calc(100% - var(--landing-side-margin) - var(--landing-side-margin))
+  );
+  max-width: none;
+  margin-inline: auto;
+}
+
+.team-card h3,
+.team-card__role,
+.team-card__description,
+.partner-card h3,
+.partner-card p {
+  overflow-wrap: anywhere;
 }

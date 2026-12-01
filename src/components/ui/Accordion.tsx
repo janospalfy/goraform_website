@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { assets } from '../../lib/assets';
 
 interface AccordionProps {
@@ -6,16 +6,22 @@ interface AccordionProps {
   children: string;
   open: boolean;
   onToggle: () => void;
+  order?: number;
 }
 
-function Accordion({ title, children, open, onToggle }: AccordionProps) {
+function Accordion({ title, children, open, onToggle, order }: AccordionProps) {
   const panelId = useId();
 
   return (
-    <article className={`accordion${open ? ' is-open' : ''}`}>
+    <article
+      className={`accordion${open ? ' is-open' : ''}`}
+      style={{ '--accordion-index': order } as CSSProperties}
+    >
       <div
         className="accordion__background"
-        style={{ borderImageSource: `url("${assets.dropdownCardClosed}")` }}
+        style={{
+          borderImageSource: `url("${open ? assets.dropdownCardOpen : assets.dropdownCardClosed}")`,
+        }}
         aria-hidden="true"
       />
       <h3 className="accordion__heading">

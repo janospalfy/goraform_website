@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { assets } from '../../lib/assets';
 import Accordion from '../ui/Accordion';
+import SlipformAnimation from './SlipformAnimation';
 
 const features = [
   {
     title: 'Szabadalmaztatott keresztmetszet-váltás',
     description:
-      'Lineáris pályán mozgó zsaluhéj-felfüggesztésünk révén a falvastagság menet közben 200–200 mm-rel csökkenthető anélkül, hogy leállítanánk a csúsztatást vagy átépítenénk a vázat.',
+      'Léptékmentes falvastagság-csökkentés (0–200 mm tartományban) menet közben, a zsalurendszer átépítése és a munkafolyamatok hosszabb leállítása nélkül.',
   },
   {
     title: 'Azonnali, kamionfordultában történő telepítés',
@@ -34,50 +35,53 @@ const specifications = [
   '200+200mm falvastagság-váltás',
   '4 fő vázkonfiguráció',
   '100% moduláris kompatibilitás',
-  'V1 & V2 továbbfejlesztett platform',
+  'Integrált munkaplatform',
 ];
 
 function TechnologySection() {
   const [openTitle, setOpenTitle] = useState<string | null>(null);
 
+  const renderAccordion = (index: number) => {
+    const feature = features[index];
+
+    return (
+      <Accordion
+        key={feature.title}
+        title={feature.title}
+        order={index}
+        open={openTitle === feature.title}
+        onToggle={() =>
+          setOpenTitle((current) =>
+            current === feature.title ? null : feature.title,
+          )
+        }
+      >
+        {feature.description}
+      </Accordion>
+    );
+  };
+
   return (
     <section className="technology section" id="technologia">
-      <div className="technology__vertical-beam" aria-hidden="true" />
       <div className="container">
         <div className="technology__layout">
-          <div className="technology__intro">
-            <p className="eyebrow">Miért a goraform?</p>
-            <h2>
-              Mérnöki innováció — A valós piaci tapasztalatokra és a
-              kivitelezési költségek radikális csökkentésére tervezett moduláris
-              megoldás.
-            </h2>
+          <div className="technology__column">
+            <div className="technology__intro">
+              <p className="eyebrow">Miért a goraform?</p>
+              <h2>
+                Mérnöki innováció — A valós piaci tapasztalatokra és a
+                kivitelezési költségek radikális csökkentésére tervezett
+                moduláris megoldás.
+              </h2>
+            </div>
+            {renderAccordion(1)}
+            {renderAccordion(3)}
           </div>
-          <img
-            className="technology__product"
-            src={assets.goraformSlipform}
-            alt="A Goraform moduláris acél csúszózsalu-rendszere"
-            width="1600"
-            height="900"
-            loading="lazy"
-            decoding="async"
-          />
-
-          <div className="technology__accordions">
-            {features.map((feature) => (
-              <Accordion
-                key={feature.title}
-                title={feature.title}
-                open={openTitle === feature.title}
-                onToggle={() =>
-                  setOpenTitle((current) =>
-                    current === feature.title ? null : feature.title,
-                  )
-                }
-              >
-                {feature.description}
-              </Accordion>
-            ))}
+          <SlipformAnimation />
+          <div className="technology__column technology__column--accordions">
+            <div className="technology__slot">{renderAccordion(0)}</div>
+            {renderAccordion(2)}
+            {renderAccordion(4)}
           </div>
         </div>
 
@@ -93,17 +97,18 @@ function TechnologySection() {
             <div>
               <h3>Precíziós Gyártás</h3>
               <p>
-                A síklézeres és csőlézeres gyártástechnológia milliméterpontos
-                illeszkedést nyújt. Az önhordó áthidaló váz nyitott („U” alakú)
-                formák esetén is stabil pozíciótartást garantál.
+                A gyártás során alkalmazott technológiák garantálják a
+                milliméterpontos precizitást, ami a síklézeres és csőlézeres
+                megmunkálásnak, a nagy szilárdságú hegesztésnek, valamint a
+                precíziós csavarrögzítéseknek köszönhető.
               </p>
             </div>
             <div>
               <h3>Egyszerű Operáció</h3>
               <p>
-                Az intuitív hidraulika révén a rendszer állandó mérnöki
-                felügyelet mellett betanított munkaerővel is biztonságosan
-                kezelhető.
+                Telepítés, csúsztatásirányítás, áttelepítés és szervizelés egy
+                kézből – intuitív hidraulikarendszerrel, szakképzett szerelő- és
+                technikuscsapatunkkal.
               </p>
             </div>
           </div>
