@@ -23,7 +23,9 @@ function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <header
+      className={`site-header${isLanding ? ' site-header--landing' : ''}`}
+    >
       <div className="site-header__inner">
         <a
           className="brand"

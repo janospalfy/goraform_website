@@ -7,6 +7,7 @@ import dropdownOpen from '../assets/figma/dropdown-open.svg';
 import dropdownPlus from '../assets/figma/dropdown-plus.svg';
 import featureCard from '../assets/figma/feature-card.svg';
 import featureIcon from '../assets/figma/feature-icon.svg';
+import heroBackground from '../assets/figma/hero-background.svg';
 import footerWordmark from '../assets/figma/footer-wordmark.svg';
 import footerMark from '../assets/figma/footer-mark.svg';
 import goraformSlipform from '../assets/figma/goraform-slipform-optimized.png';
@@ -38,6 +39,7 @@ export const assets = {
   dropdownPlus,
   featureCard,
   featureIcon,
+  heroBackground,
   footerWordmark,
   footerMark,
   goraformSlipform,

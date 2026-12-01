@@ -3,6 +3,10 @@ import { assets } from '../../lib/assets';
 function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <picture className="hero__linework" aria-hidden="true">
+        <source media="(max-width: 800px)" srcSet={assets.mobileLinework} />
+        <img src={assets.shapeUnion} alt="" width="740" height="777" />
+      </picture>
       <div className="hero__visual" aria-hidden="true">
         <img
           src={assets.buildingCutout}
@@ -12,9 +16,12 @@ function HeroSection() {
           fetchPriority="high"
         />
       </div>
+      <div className="hero__aside">
+        <span className="hero__aside-marker" aria-hidden="true" />
+        <p className="eyebrow">újgenerációs magasépítési technológia</p>
+      </div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow">újgenerációs magasépítési technológia</p>
           <h1 id="hero-title">
             Innovatív csúszózsalu technológia a modern építőiparban.
           </h1>

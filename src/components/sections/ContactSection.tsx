@@ -75,7 +75,7 @@ function ContactSection() {
   return (
     <section className="contact section" id="kapcsolat">
       <picture className="contact__shape" aria-hidden="true">
-        <img src={assets.sectionShape} alt="" width="635" height="605" />
+        <img src={assets.shapeUnion} alt="" width="740" height="777" />
       </picture>
       <div className="container contact__grid">
         <div className="contact__info">
@@ -99,6 +99,13 @@ function ContactSection() {
         </div>
 
         <div className="contact-card">
+          <img
+            className="contact-card__background"
+            src={assets.sectionShape}
+            alt=""
+            width="635"
+            height="605"
+          />
           <h3 className="contact-card__title">
             <img src={assets.contactPanel} alt="" width="23" height="23" />
             Üzenetküldés / Ajánlatkérés

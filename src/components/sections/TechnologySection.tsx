@@ -8,17 +8,22 @@ const features = [
       'Lineáris pályán mozgó zsaluhéj-felfüggesztésünk révén a falvastagság menet közben 200–200 mm-rel csökkenthető anélkül, hogy leállítanánk a csúsztatást vagy átépítenénk a vázat.',
   },
   {
-    title: 'Gyors daruzhatóság & alacsony élőmunka',
+    title: 'Azonnali, kamionfordultában történő telepítés',
     description:
       'Az előre összeállított és kalibrált főegységek közvetlenül beemelhetők a munkaterületen, így a szerelési és áttelepítési idő jelentősen rövidül a piacon elérhető megoldásokhoz képest.',
   },
   {
-    title: 'Geometriai sokoldalúság (V2)',
+    title: 'Geometriai sokoldalúság és konfigurációk',
     description:
       'Standard, Dynamic, Extra és Hibrid konfigurációk derékszögű műtárgyakhoz (épületmagok, liftaknák) és íves alakzatokhoz (silók, kémények, hűtőtornyok).',
   },
   {
-    title: 'Közvetlen beruházói megtérülés',
+    title: 'Közvetlen beruházói költségmegtakarítás',
+    description:
+      'Az előre összeállított és kalibrált főegységek közvetlenül beemelhetők a munkaterületen, így a szerelési és áttelepítési idő jelentősen rövidül a piacon elérhető megoldásokhoz képest.',
+  },
+  {
+    title: 'Gyors daruzhatóság és hatékony élőmunka',
     description:
       'Az előre összeállított és kalibrált főegységek közvetlenül beemelhetők a munkaterületen, így a szerelési és áttelepítési idő jelentősen rövidül a piacon elérhető megoldásokhoz képest.',
   },
@@ -35,8 +40,8 @@ function TechnologySection() {
   return (
     <section className="technology section" id="technologia">
       <div className="container">
-        <div className="technology__intro">
-          <div>
+        <div className="technology__layout">
+          <div className="technology__intro">
             <p className="eyebrow">Miért a goraform?</p>
             <h2>
               Mérnöki innováció — A valós piaci tapasztalatokra és a
@@ -53,37 +58,45 @@ function TechnologySection() {
             loading="lazy"
             decoding="async"
           />
-        </div>
 
-        <div className="technology__accordions">
-          {features.map((feature, index) => (
-            <Accordion
-              key={feature.title}
-              title={feature.title}
-              defaultOpen={index === 0}
-            >
-              {feature.description}
-            </Accordion>
-          ))}
+          <div className="technology__accordions">
+            {features.map((feature, index) => (
+              <Accordion
+                key={feature.title}
+                title={feature.title}
+                defaultOpen={index === 0}
+              >
+                {feature.description}
+              </Accordion>
+            ))}
+          </div>
         </div>
 
         <div className="technical-card">
           <img
             className="technical-card__background"
-            src={assets.featureCard}
+            src={assets.heroBackground}
             alt=""
             width="1240"
-            height="256"
+            height="334"
           />
           <div className="technical-card__copy">
-            <h3>Precíziós gyártás &amp; egyszerű operáció</h3>
-            <p>
-              A síklézeres és csőlézeres gyártástechnológia milliméterpontos
-              illeszkedést nyújt. Az önhordó áthidaló váz nyitott („U” alakú)
-              formák esetén is stabil pozíciótartást garantál. Az intuitív
-              hidraulika révén a rendszer állandó mérnöki felügyelet mellett
-              betanított munkaerővel is biztonságosan kezelhető.
-            </p>
+            <div>
+              <h3>Precíziós Gyártás</h3>
+              <p>
+                A síklézeres és csőlézeres gyártástechnológia milliméterpontos
+                illeszkedést nyújt. Az önhordó áthidaló váz nyitott („U” alakú)
+                formák esetén is stabil pozíciótartást garantál.
+              </p>
+            </div>
+            <div>
+              <h3>Egyszerű Operáció</h3>
+              <p>
+                Az intuitív hidraulika révén a rendszer állandó mérnöki
+                felügyelet mellett betanított munkaerővel is biztonságosan
+                kezelhető.
+              </p>
+            </div>
           </div>
           <ul className="technical-card__specs">
             {specifications.map((specification) => (

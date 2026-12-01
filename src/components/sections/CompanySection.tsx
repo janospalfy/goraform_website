@@ -26,6 +26,13 @@ function CompanySection() {
         </div>
 
         <div className="company__story">
+          <img
+            className="company__story-background"
+            src={assets.featureCard}
+            alt=""
+            width="1240"
+            height="256"
+          />
           <p>
             A GORAFORM Kft. a gyakorlati kivitelezési tapasztalatokból és a
             piaci igényekre adott mérnöki válaszokból született. Saját
