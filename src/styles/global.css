@@ -2024,6 +2024,13 @@ h2 {
     margin-bottom: 20px;
   }
 
+  .partners__intro h2 {
+    font-size: clamp(20px, calc(20px + (100vw - 480px) * 0.0125), 24px);
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
   .partners__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
