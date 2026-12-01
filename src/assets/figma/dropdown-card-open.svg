@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="615" height="246" viewBox="0 0 615 246" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-10" y="-10" width="635" height="266"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_0_51_clip_path);height:100%;width:100%"></div></foreignObject><path id="Rectangle 5602" data-figma-bg-blur-radius="10" d="M0 20C0 8.9543 8.95431 0 20 0L562.15 0C567.493 0 572.614 2.13793 576.371 5.93709L609.221 39.156C612.923 42.9001 615 47.9533 615 53.2189V226C615 237.046 606.046 246 595 246H20C8.95432 246 0 237.046 0 226V20Z" fill="#BDDDD0" fill-opacity="0.65"/>
+<defs>
+<clipPath id="bgblur_0_0_51_clip_path" transform="translate(10 10)"><path d="M0 20C0 8.9543 8.95431 0 20 0L562.15 0C567.493 0 572.614 2.13793 576.371 5.93709L609.221 39.156C612.923 42.9001 615 47.9533 615 53.2189V226C615 237.046 606.046 246 595 246H20C8.95432 246 0 237.046 0 226V20Z"/>
+</clipPath></defs>
+</svg>

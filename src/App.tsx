@@ -1,7 +1,46 @@
-import PlaceholderPage from './pages/PlaceholderPage';
+import SiteFooter from './components/layout/SiteFooter';
+import SiteHeader from './components/layout/SiteHeader';
+import LandingPage from './pages/LandingPage';
+import NotFoundPage from './pages/NotFoundPage';
+import Subpage from './pages/Subpage';
+import { usePageMeta } from './hooks/usePageMeta';
 
 function App() {
-  return <PlaceholderPage />;
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isLanding = path === '/';
+  const isManufacturing = path === '/gyartas';
+  const isReferences = path === '/referenciak';
+
+  const page = isLanding ? (
+    <LandingPage />
+  ) : isManufacturing ? (
+    <Subpage kind="manufacturing" />
+  ) : isReferences ? (
+    <Subpage kind="references" />
+  ) : (
+    <NotFoundPage />
+  );
+
+  usePageMeta({
+    title: isLanding
+      ? 'Goraform – Innovatív csúszózsalu technológia'
+      : isManufacturing
+        ? 'Gyártás – Goraform'
+        : isReferences
+          ? 'Referenciák – Goraform'
+          : 'Az oldal nem található – Goraform',
+    description: isLanding
+      ? 'Innovatív csúszózsalu technológia a modern építőiparban. Mérnöki megoldások magasbetonszerkezetek kivitelezéséhez.'
+      : 'A Goraform moduláris acél csúszózsalu-rendszerei és mérnöki megoldásai.',
+  });
+
+  return (
+    <>
+      <SiteHeader />
+      {page}
+      <SiteFooter />
+    </>
+  );
 }
 
 export default App;

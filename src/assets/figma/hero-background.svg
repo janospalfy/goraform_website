@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1240" height="334" viewBox="0 0 1240 334" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-10" y="-10" width="1260" height="354"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_0_60_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rectangle 5595" data-figma-bg-blur-radius="10">
+<path d="M0 20C0 8.95431 8.9543 0 20 0H1220C1231.05 0 1240 8.95431 1240 20V314C1240 325.046 1231.05 334 1220 334H20C8.95429 334 0 325.046 0 314V20Z" fill="#E45C41" fill-opacity="0.1"/>
+<mask id="stroke0_0_60" fill="white">
+<path d="M0 20C0 8.95431 8.9543 0 20 0H1220C1231.05 0 1240 8.95431 1240 20V314C1240 325.046 1231.05 334 1220 334H20C8.95429 334 0 325.046 0 314V20Z"/>
+</mask>
+<path d="M1220 0H20C8.9543 0 0 8.95431 0 20V314C0 325.046 8.95429 334 20 334H1220C1231.05 334 1240 325.046 1240 314V20C1240 8.95431 1231.05 0 1220 0Z" stroke-width="2" stroke="#EAE6D8" mask="url(#stroke0_0_60)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_60_clip_path" transform="translate(10 10)"><path d="M20 0.5H1220C1230.77 0.5 1239.5 9.23045 1239.5 20V314C1239.5 324.77 1230.77 333.5 1220 333.5H20C9.23045 333.5 0.500005 324.77 0.5 314V20C0.500003 9.23045 9.23045 0.5 20 0.5Z"/>
+</clipPath></defs>
+</svg>

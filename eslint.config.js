@@ -32,4 +32,10 @@ export default tseslint.config(
       globals: globals.node,
     },
   },
+  {
+    files: ['api/**/*.ts', 'server/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 );
