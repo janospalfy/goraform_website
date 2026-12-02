@@ -13,7 +13,11 @@ function SiteHeader() {
   const pendingAnchorRef = useRef<string | null>(null);
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const isLanding = path === '/';
-  const isDark = isLanding || path === '/gyartas' || path === '/referenciak';
+  const isDark =
+    isLanding ||
+    path === '/gyartas' ||
+    path === '/referenciak' ||
+    path === '/adatkezeles';
 
   useEffect(() => {
     const sectionIds = [

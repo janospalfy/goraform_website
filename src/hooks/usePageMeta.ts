@@ -1,31 +1,32 @@
 import { useEffect } from 'react';
+import type { PageMeta } from '../lib/seo';
 
-interface PageMeta {
-  title: string;
-  description: string;
-}
-
-export function usePageMeta({ title, description }: PageMeta) {
+export function usePageMeta({
+  title,
+  description,
+  canonical,
+  robots,
+}: PageMeta) {
   useEffect(() => {
     document.title = title;
     document.documentElement.lang = 'hu';
 
-    const descriptionTag = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]',
-    );
-    const ogTitleTag = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:title"]',
-    );
-    const ogDescriptionTag = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:description"]',
-    );
-    const ogUrlTag = document.querySelector<HTMLMetaElement>(
-      'meta[property="og:url"]',
-    );
+    const setMeta = (selector: string, value: string | undefined) => {
+      const tag = document.querySelector<HTMLMetaElement>(selector);
+      if (value) tag?.setAttribute('content', value);
+      else tag?.remove();
+    };
 
-    descriptionTag?.setAttribute('content', description);
-    ogTitleTag?.setAttribute('content', title);
-    ogDescriptionTag?.setAttribute('content', description);
-    ogUrlTag?.setAttribute('content', window.location.href);
-  }, [description, title]);
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', canonical);
+    setMeta('meta[name="robots"]', robots ?? 'index, follow');
+
+    const canonicalTag = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (canonical) canonicalTag?.setAttribute('href', canonical);
+    else canonicalTag?.remove();
+  }, [canonical, description, robots, title]);
 }

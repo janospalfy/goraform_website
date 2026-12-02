@@ -30,6 +30,7 @@ function ContactSection() {
       email: String(formData.get('email') ?? ''),
       message: String(formData.get('message') ?? ''),
       consent: formData.get('consent') === 'on',
+      website: String(formData.get('website') ?? ''),
     };
 
     setSubmitState('submitting');
@@ -114,6 +115,17 @@ function ContactSection() {
           ) : null}
 
           <form className="contact-form" onSubmit={handleSubmit}>
+            <div hidden aria-hidden="true">
+              <label>
+                Weboldal
+                <input
+                  autoComplete="off"
+                  name="website"
+                  tabIndex={-1}
+                  type="text"
+                />
+              </label>
+            </div>
             <label>
               <span className="sr-only">Név / Kapcsolattartó</span>
               <input

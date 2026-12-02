@@ -33,18 +33,22 @@ function Accordion({ title, children, open, onToggle, order }: AccordionProps) {
           onClick={onToggle}
         >
           <span>{title}</span>
-          <picture className="accordion__icon" aria-hidden="true">
-            <source
-              media="(max-width: 800px)"
-              srcSet={open ? assets.dropdownOpen : assets.mobileDropdownIcon}
-            />
+          <span className="accordion__icon" aria-hidden="true">
+            <picture className="accordion__icon-plus">
+              <source
+                media="(max-width: 800px)"
+                srcSet={assets.mobileDropdownIcon}
+              />
+              <img src={assets.dropdownPlus} alt="" width="23" height="23" />
+            </picture>
             <img
-              src={open ? assets.dropdownOpen : assets.dropdownPlus}
+              className="accordion__icon-arrow"
+              src={assets.dropdownOpen}
               alt=""
               width="23"
               height="23"
             />
-          </picture>
+          </span>
         </button>
       </h3>
       <div

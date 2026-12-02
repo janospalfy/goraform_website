@@ -17,6 +17,8 @@ const contentTypes: Record<string, string> = {
   '.ttf': 'font/ttf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function isMissingPathError(error: unknown): boolean {
@@ -61,16 +63,22 @@ async function serveStatic(request: IncomingMessage, response: ServerResponse) {
   }
 
   let targetPath = filePath;
+  let statusCode = 200;
   try {
     const fileStat = await stat(targetPath);
-    if (!fileStat.isFile()) targetPath = resolve(publicDirectory, 'index.html');
+    if (fileStat.isDirectory()) targetPath = resolve(targetPath, 'index.html');
+    else if (!fileStat.isFile()) {
+      sendError(response, 404);
+      return;
+    }
   } catch (error) {
     if (!isMissingPathError(error)) throw error;
     if (extname(pathname)) {
       sendError(response, 404);
       return;
     }
-    targetPath = resolve(publicDirectory, 'index.html');
+    targetPath = resolve(publicDirectory, '404.html');
+    statusCode = 404;
   }
 
   try {
@@ -79,7 +87,7 @@ async function serveStatic(request: IncomingMessage, response: ServerResponse) {
       sendError(response, 404);
       return;
     }
-    response.statusCode = 200;
+    response.statusCode = statusCode;
     response.setHeader(
       'Content-Type',
       contentTypes[extname(targetPath)] ?? 'application/octet-stream',

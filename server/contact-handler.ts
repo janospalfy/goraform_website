@@ -1,8 +1,9 @@
 import { createTransport } from 'nodemailer';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { createContactEmail } from './contact-email.js';
 import { validateContactPayload } from './contact-validation.js';
 
-const maxBodyBytes = 10 * 1024;
+const maxBodyBytes = 40 * 1024;
 
 interface ContactRequest extends IncomingMessage {
   body?: unknown;
@@ -125,6 +126,17 @@ export async function handleContactRequest(
     return;
   }
 
+  if (
+    typeof body === 'object' &&
+    body !== null &&
+    'website' in body &&
+    (typeof body.website !== 'string' || body.website.length > 0)
+  ) {
+    console.warn('Contact request rejected by the spam filter.');
+    sendJson(response, 400, { error: 'spam_detected' });
+    return;
+  }
+
   const validation = validateContactPayload(body);
   if (!validation.ok) {
     sendJson(response, 400, {
@@ -153,6 +165,7 @@ export async function handleContactRequest(
       host: smtpConfig.host,
       port: smtpConfig.port,
       secure: smtpConfig.secure,
+      requireTLS: !smtpConfig.secure,
       auth:
         smtpConfig.user && smtpConfig.password
           ? { user: smtpConfig.user, pass: smtpConfig.password }
@@ -162,15 +175,7 @@ export async function handleContactRequest(
       from: smtpConfig.from,
       to: smtpConfig.to,
       replyTo: validation.value.email,
-      subject: 'Új Goraform kapcsolatfelvétel',
-      text: [
-        `Név: ${validation.value.name}`,
-        `Cégnév: ${validation.value.company}`,
-        `E-mail: ${validation.value.email}`,
-        '',
-        'Üzenet:',
-        validation.value.message,
-      ].join('\n'),
+      ...createContactEmail(validation.value),
     });
     if (result.accepted.length === 0) {
       throw new Error('SMTP server did not accept the contact message.');

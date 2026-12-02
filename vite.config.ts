@@ -1,9 +1,82 @@
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { getPageMeta, pageMeta, siteUrl } from './src/lib/seo.ts';
+
+function seoTags(path: string): string {
+  const meta = getPageMeta(path);
+  const escape = (value: string) =>
+    value
+      .replaceAll('&', '&amp;')
+      .replaceAll('"', '&quot;')
+      .replaceAll('<', '&lt;');
+  const tags = [
+    `<title>${escape(meta.title)}</title>`,
+    `<meta name="description" content="${escape(meta.description)}" />`,
+    `<meta name="robots" content="${meta.robots ?? 'index, follow'}" />`,
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:locale" content="hu_HU" />',
+    '<meta property="og:site_name" content="Goraform" />',
+    `<meta property="og:title" content="${escape(meta.title)}" />`,
+    `<meta property="og:description" content="${escape(meta.description)}" />`,
+  ];
+  if (meta.canonical) {
+    tags.push(`<link rel="canonical" href="${escape(meta.canonical)}" />`);
+    tags.push(`<meta property="og:url" content="${escape(meta.canonical)}" />`);
+  }
+  if (path === '/') {
+    tags.push(
+      `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'GORAFORM Kft.',
+        url: siteUrl,
+        email: 'info@goraform.hu',
+      })}</script>`,
+    );
+  }
+  return tags.join('\n    ');
+}
+
+function seoPlugin(): Plugin {
+  let isBuild = false;
+  const replaceTags = (html: string, path: string) =>
+    html.replace(
+      /<!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/,
+      `<!-- SEO_START -->\n    ${seoTags(path)}\n    <!-- SEO_END -->`,
+    );
+
+  return {
+    name: 'goraform-seo',
+    configResolved(config) {
+      isBuild = config.command === 'build';
+    },
+    transformIndexHtml(html, context) {
+      const path = context.path === '/index.html' ? '/' : context.path;
+      return replaceTags(html, path);
+    },
+    async closeBundle() {
+      if (!isBuild) return;
+      const output = resolve('dist');
+      const html = await readFile(resolve(output, 'index.html'), 'utf8');
+      for (const path of Object.keys(pageMeta)) {
+        if (path === '/') continue;
+        const directory = resolve(output, path.slice(1));
+        await mkdir(directory, { recursive: true });
+        await writeFile(
+          resolve(directory, 'index.html'),
+          replaceTags(html, path),
+        );
+      }
+      await writeFile(resolve(output, '404.html'), replaceTags(html, '/404'));
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), seoPlugin()],
   server: {
     proxy: {
       '/api': 'http://localhost:3001',
