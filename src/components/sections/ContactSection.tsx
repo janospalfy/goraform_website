@@ -2,7 +2,6 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { assets } from '../../lib/assets';
-import { getContactFormConfig } from '../../lib/contact-config';
 
 const details = [
   { label: 'GORAFORM Kft.' },
@@ -14,13 +13,11 @@ const details = [
 type SubmitState = 'idle' | 'submitting' | 'success' | 'error';
 
 function ContactSection() {
-  const config = getContactFormConfig();
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!config.enabled) return;
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -107,13 +104,6 @@ function ContactSection() {
             Üzenetküldés / Ajánlatkérés
           </h3>
 
-          {!config.enabled ? (
-            <p className="contact-card__notice" role="status">
-              Az adatkezelési tájékoztató véglegesítéséig az űrlap nem fogad
-              üzeneteket. Kérjük, vegye fel velünk a kapcsolatot e-mailben.
-            </p>
-          ) : null}
-
           <form className="contact-form" onSubmit={handleSubmit}>
             <div hidden aria-hidden="true">
               <label>
@@ -130,7 +120,7 @@ function ContactSection() {
               <span className="sr-only">Név / Kapcsolattartó</span>
               <input
                 autoComplete="name"
-                disabled={!config.enabled || submitState === 'submitting'}
+                disabled={submitState === 'submitting'}
                 maxLength={120}
                 minLength={2}
                 name="name"
@@ -142,7 +132,7 @@ function ContactSection() {
               <span className="sr-only">Cégnév</span>
               <input
                 autoComplete="organization"
-                disabled={!config.enabled || submitState === 'submitting'}
+                disabled={submitState === 'submitting'}
                 maxLength={160}
                 minLength={2}
                 name="company"
@@ -154,7 +144,7 @@ function ContactSection() {
               <span className="sr-only">E-mail cím</span>
               <input
                 autoComplete="email"
-                disabled={!config.enabled || submitState === 'submitting'}
+                disabled={submitState === 'submitting'}
                 maxLength={254}
                 name="email"
                 placeholder="E-mail cím"
@@ -165,7 +155,7 @@ function ContactSection() {
             <label>
               <span className="sr-only">Projekt adatai / Kérdés</span>
               <textarea
-                disabled={!config.enabled || submitState === 'submitting'}
+                disabled={submitState === 'submitting'}
                 maxLength={5000}
                 minLength={10}
                 name="message"
@@ -176,28 +166,20 @@ function ContactSection() {
             </label>
             <label className="contact-form__consent">
               <input
-                disabled={!config.enabled || submitState === 'submitting'}
+                disabled={submitState === 'submitting'}
                 name="consent"
                 required
                 type="checkbox"
               />
               <span>
-                {config.enabled
-                  ? config.consentText
-                  : 'Hozzájárulás beállítás alatt'}
-                {config.enabled ? (
-                  <>
-                    {' '}
-                    <a href={config.privacyPolicyUrl}>
-                      Adatkezelési tájékoztató
-                    </a>
-                  </>
-                ) : null}
+                Hozzájárulok az adataim megkeresésem kezeléséhez történő
+                felhasználásához.{' '}
+                <a href="/adatkezeles">Adatkezelési tájékoztató</a>
               </span>
             </label>
             <button
               className="button button--primary contact-form__submit"
-              disabled={!config.enabled || submitState === 'submitting'}
+              disabled={submitState === 'submitting'}
               type="submit"
             >
               <ArrowRight
