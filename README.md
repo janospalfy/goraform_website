@@ -45,8 +45,7 @@ information.
 
 The `/api/contact` endpoint validates the request on the server and sends no
 success response unless the SMTP server accepts the message. Configure these
-server-only environment variables for both local/self-hosted deployments and
-Vercel:
+server-only environment variables in the hosting environment:
 
 - `SMTP_HOST`
 - `SMTP_PORT`
@@ -68,8 +67,7 @@ includes both a formatted HTML version and a plain-text version, with replies
 directed to the visitor's address.
 
 If SMTP is absent, invalid, or rejects the message, the endpoint returns an
-explicit error. Configure server-side values in the hosting environment; do
-not commit credentials or add them to `VITE_` variables.
+explicit error. Keep credentials server-side and out of version control.
 
 The standalone Node server serves the built Vite site and the same contact API:
 
@@ -79,8 +77,8 @@ npm start
 ```
 
 Set `PORT` in the hosting environment if the default port `3001` is not
-available. On Vercel, `api/contact.ts` exposes the same handler as a serverless
-function.
+available. The contact API requires Node.js and has not yet been adapted to
+Rackhost shared web hosting.
 
 ## Search indexing
 
