@@ -19,7 +19,9 @@ function App() {
   const [cookieSettingsRequest, setCookieSettingsRequest] = useState(0);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const motion = window.matchMedia(
+      '(min-width: 801px) and (prefers-reduced-motion: no-preference)',
+    );
     let lenis: Lenis | undefined;
 
     const updateMotion = () => {

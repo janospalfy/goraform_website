@@ -111,7 +111,7 @@ function SiteHeader() {
     if (lenis) {
       lenis.scrollTo(target);
     } else {
-      target.scrollIntoView({ behavior: 'instant' });
+      target.scrollIntoView({ behavior: 'auto' });
     }
   }, [menuOpen]);
 
@@ -121,7 +121,6 @@ function SiteHeader() {
       isLanding &&
       menuOpen &&
       hash &&
-      Lenis.get(document.documentElement) &&
       event.button === 0 &&
       !event.metaKey &&
       !event.ctrlKey &&
