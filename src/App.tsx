@@ -1,18 +1,22 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import CookieNotice from './components/layout/CookieNotice';
 import SiteFooter from './components/layout/SiteFooter';
 import SiteHeader from './components/layout/SiteHeader';
 import LandingPage from './pages/LandingPage';
 import NotFoundPage from './pages/NotFoundPage';
+import PrivacyPage from './pages/PrivacyPage';
 import Subpage from './pages/Subpage';
 import { usePageMeta } from './hooks/usePageMeta';
 import useScrollReveal from './hooks/useScrollReveal';
+import { getPageMeta } from './lib/seo';
 
 function App() {
   useScrollReveal();
   const [isLoading, setIsLoading] = useState(true);
   const [isLoaderFontReady, setIsLoaderFontReady] = useState(false);
+  const [cookieSettingsRequest, setCookieSettingsRequest] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -89,6 +93,7 @@ function App() {
   const isLanding = path === '/';
   const isManufacturing = path === '/gyartas';
   const isReferences = path === '/referenciak';
+  const isPrivacy = path === '/adatkezeles';
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -136,22 +141,13 @@ function App() {
     <Subpage kind="manufacturing" />
   ) : isReferences ? (
     <Subpage kind="references" />
+  ) : isPrivacy ? (
+    <PrivacyPage />
   ) : (
     <NotFoundPage />
   );
 
-  usePageMeta({
-    title: isLanding
-      ? 'Goraform – Újgenerációs magasépítési technológia'
-      : isManufacturing
-        ? 'Gyártás – Goraform'
-        : isReferences
-          ? 'Referenciák – Goraform'
-          : 'Az oldal nem található – Goraform',
-    description: isLanding
-      ? 'A GORAFORM moduláris acél csúszózsalu-egységei kimagasló időnyereséggel optimalizálják az ipari kivitelezést.'
-      : 'A Goraform moduláris acél csúszózsalu-rendszerei és mérnöki megoldásai.',
-  });
+  usePageMeta(getPageMeta(path));
 
   return (
     <div
@@ -166,7 +162,13 @@ function App() {
     >
       <SiteHeader />
       {page}
-      <SiteFooter />
+      <SiteFooter
+        onCookieSettings={() => setCookieSettingsRequest((count) => count + 1)}
+      />
+      <CookieNotice
+        key={cookieSettingsRequest}
+        forceOpen={cookieSettingsRequest > 0}
+      />
       <div
         aria-hidden={!isLoading}
         aria-label="Az oldal betöltése"

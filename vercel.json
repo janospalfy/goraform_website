@@ -2,11 +2,15 @@
   "rewrites": [
     {
       "source": "/gyartas",
-      "destination": "/"
+      "destination": "/gyartas/index.html"
     },
     {
       "source": "/referenciak",
-      "destination": "/"
+      "destination": "/referenciak/index.html"
+    },
+    {
+      "source": "/adatkezeles",
+      "destination": "/adatkezeles/index.html"
     }
   ]
 }
