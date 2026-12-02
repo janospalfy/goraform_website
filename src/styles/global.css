@@ -799,11 +799,6 @@ h2 {
       transform 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms;
   }
 
-  .landing-shell .hero__visual img {
-    opacity: 0;
-    transition: opacity 1000ms ease;
-  }
-
   .landing-shell.is-ready .hero h1,
   .landing-shell.is-ready .hero__aside,
   .landing-shell.is-ready .hero__card h2,
@@ -815,10 +810,6 @@ h2 {
   .landing-shell.is-ready .hero__card-linework {
     opacity: 1;
     transform: translateY(0) scaleY(-1);
-  }
-
-  .landing-shell.is-ready .hero__visual img {
-    opacity: 1;
   }
 }
 

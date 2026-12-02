@@ -49,27 +49,13 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     let finishing = false;
-    let hideTimer: number | undefined;
-    let onLoad: (() => void) | undefined;
 
     const finishLoading = () => {
       if (cancelled || finishing) return;
       finishing = true;
       window.clearTimeout(timeout);
-      const delay = window.matchMedia('(prefers-reduced-motion: reduce)')
-        .matches
-        ? 0
-        : 400;
-      hideTimer = window.setTimeout(() => setIsLoading(false), delay);
+      setIsLoading(false);
     };
-
-    const pageReady = new Promise<void>((resolve) => {
-      if (document.readyState === 'complete') resolve();
-      else {
-        onLoad = resolve;
-        window.addEventListener('load', onLoad, { once: true });
-      }
-    });
 
     const loadFont = async (font: string, text: string) => {
       try {
@@ -92,22 +78,26 @@ function App() {
       '500 16px "Open Sauce Sans"',
       'Innovatív csúszózsalu technológia',
     );
+    const heroImage =
+      document.querySelector<HTMLImageElement>('.hero__visual img');
+    const heroImageReady = heroImage?.decode().catch((error: unknown) => {
+      if (!cancelled)
+        console.error('The hero image could not be loaded.', error);
+    });
 
     const timeout = window.setTimeout(() => {
-      console.error(
-        'Page loading timed out; displaying the available content.',
+      console.warn(
+        'Page loading is taking longer than expected; displaying the available content.',
       );
       if (!cancelled) setIsLoaderFontReady(true);
       finishLoading();
-    }, 8000);
-    void Promise.all([pageReady, headingFontReady, bodyFontReady]).then(
+    }, 1500);
+    void Promise.all([headingFontReady, bodyFontReady, heroImageReady]).then(
       finishLoading,
     );
 
     return () => {
       cancelled = true;
-      if (onLoad) window.removeEventListener('load', onLoad);
-      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
       window.clearTimeout(timeout);
     };
   }, []);
