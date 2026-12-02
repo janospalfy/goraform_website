@@ -19,7 +19,7 @@ function CompanySection() {
           </div>
           <div className="company__guarantee">
             <img src={assets.featureIcon} alt="" width="49" height="44" />
-            <h3>Szakértői Garancia &amp; Biztonság</h3>
+            <h3>Szakértői Garancia &amp;&nbsp;Biztonság</h3>
             <p>
               Rendszereink üzemeltetése minden fázisban képzett szakértői
               irányítás mellett zajlik, biztosítva a zökkenőmentes haladást és a

@@ -95,7 +95,11 @@ function TechnologySection() {
           />
           <div className="technical-card__copy">
             <div>
-              <h3>Precíziós Gyártás</h3>
+              <h3>
+                Precíziós
+                <br />
+                Gyártás
+              </h3>
               <p>
                 A gyártás során alkalmazott technológiák garantálják a
                 milliméterpontos precizitást, ami a síklézeres és csőlézeres
@@ -104,7 +108,11 @@ function TechnologySection() {
               </p>
             </div>
             <div>
-              <h3>Egyszerű Operáció</h3>
+              <h3>
+                Egyszerű
+                <br />
+                Operáció
+              </h3>
               <p>
                 Telepítés, csúsztatásirányítás, áttelepítés és szervizelés egy
                 kézből – intuitív hidraulikarendszerrel, szakképzett szerelő- és

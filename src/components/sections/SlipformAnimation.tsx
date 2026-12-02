@@ -28,6 +28,7 @@ function SlipformAnimation() {
       '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
       () => {
         const section = product.closest('.technology');
+        let scrollDistance = product.offsetHeight - stage.offsetHeight;
         // Keep the core vertically centered as the illustration scales.
         const stickyTop = () =>
           Math.max(
@@ -43,7 +44,7 @@ function SlipformAnimation() {
           scrollTrigger: {
             trigger: product,
             start: () => `top ${stickyTop()}px`,
-            end: () => `+=${product.offsetHeight - stage.offsetHeight}`,
+            end: () => `+=${scrollDistance}`,
             scrub: true,
             invalidateOnRefresh: true,
           },
@@ -67,7 +68,13 @@ function SlipformAnimation() {
           .fromTo(stage, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.84);
 
         const refresh = gsap
-          .delayedCall(0.15, () => ScrollTrigger.refresh())
+          .delayedCall(0.15, () => {
+            // Accordion expansion must not change the animation's scroll range.
+            if (!section?.querySelector('.accordion.is-open')) {
+              scrollDistance = product.offsetHeight - stage.offsetHeight;
+            }
+            ScrollTrigger.refresh();
+          })
           .pause();
         const updateStickyTop = () => {
           stage.style.setProperty('--slipform-sticky-top', `${stickyTop()}px`);
@@ -84,12 +91,20 @@ function SlipformAnimation() {
           }
         };
         revealContainer?.addEventListener('transitionend', refreshAfterReveal);
-        const observer =
-          section && typeof ResizeObserver !== 'undefined'
+        const stageObserver =
+          typeof ResizeObserver !== 'undefined'
             ? new ResizeObserver(updateStickyTop)
             : null;
-        if (section) observer?.observe(section);
-        observer?.observe(stage);
+        const sectionObserver =
+          section && typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(() => {
+                if (!section.querySelector('.accordion.is-open')) {
+                  updateStickyTop();
+                }
+              })
+            : null;
+        if (section) sectionObserver?.observe(section);
+        stageObserver?.observe(stage);
         updateStickyTop();
 
         return () => {
@@ -98,7 +113,8 @@ function SlipformAnimation() {
             'transitionend',
             refreshAfterReveal,
           );
-          observer?.disconnect();
+          sectionObserver?.disconnect();
+          stageObserver?.disconnect();
           stage.style.removeProperty('--slipform-sticky-top');
           refresh.kill();
         };
