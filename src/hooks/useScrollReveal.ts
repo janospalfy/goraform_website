@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const revealSelector = 'main section > .container';
+const revealSelector = 'main section:not(.hero) > .container';
 
 function useScrollReveal() {
   useEffect(() => {

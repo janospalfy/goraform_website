@@ -19,27 +19,6 @@ function App() {
   const [cookieSettingsRequest, setCookieSettingsRequest] = useState(0);
 
   useEffect(() => {
-    let cancelled = false;
-
-    void document.fonts.load('18px Mattone', 'GORAFORM').then(
-      (fonts) => {
-        if (fonts.length === 0) {
-          console.error('The loader font could not be found.');
-        } else if (!cancelled) {
-          setIsLoaderFontReady(true);
-        }
-      },
-      (error: unknown) => {
-        console.error('The loader font could not be loaded.', error);
-      },
-    );
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
     let lenis: Lenis | undefined;
 
@@ -68,8 +47,15 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    let finishing = false;
     let hideTimer: number | undefined;
-    const hideLoader = () => {
+    let onLoad: (() => void) | undefined;
+
+    const finishLoading = () => {
+      if (cancelled || finishing) return;
+      finishing = true;
+      window.clearTimeout(timeout);
       const delay = window.matchMedia('(prefers-reduced-motion: reduce)')
         .matches
         ? 0
@@ -77,15 +63,52 @@ function App() {
       hideTimer = window.setTimeout(() => setIsLoading(false), delay);
     };
 
-    if (document.readyState === 'complete') {
-      hideLoader();
-    } else {
-      window.addEventListener('load', hideLoader, { once: true });
-    }
+    const pageReady = new Promise<void>((resolve) => {
+      if (document.readyState === 'complete') resolve();
+      else {
+        onLoad = resolve;
+        window.addEventListener('load', onLoad, { once: true });
+      }
+    });
+
+    const loadFont = async (font: string, text: string) => {
+      try {
+        const fonts = await document.fonts.load(font, text);
+        if (fonts.length === 0) throw new Error(`Font not found: ${font}`);
+      } catch (error) {
+        if (!cancelled) {
+          console.error(`The font could not be loaded: ${font}`, error);
+        }
+      }
+    };
+
+    const headingFontReady = loadFont(
+      '400 18px Mattone',
+      'GORAFORM Újgenerációs magasépítési technológia',
+    ).then(() => {
+      if (!cancelled) setIsLoaderFontReady(true);
+    });
+    const bodyFontReady = loadFont(
+      '500 16px "Open Sauce Sans"',
+      'Innovatív csúszózsalu technológia',
+    );
+
+    const timeout = window.setTimeout(() => {
+      console.error(
+        'Page loading timed out; displaying the available content.',
+      );
+      if (!cancelled) setIsLoaderFontReady(true);
+      finishLoading();
+    }, 8000);
+    void Promise.all([pageReady, headingFontReady, bodyFontReady]).then(
+      finishLoading,
+    );
 
     return () => {
-      window.removeEventListener('load', hideLoader);
+      cancelled = true;
+      if (onLoad) window.removeEventListener('load', onLoad);
       if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      window.clearTimeout(timeout);
     };
   }, []);
 
@@ -154,7 +177,7 @@ function App() {
       aria-busy={isLoading}
       className={
         isLanding
-          ? 'landing-shell'
+          ? `landing-shell${isLoading ? '' : ' is-ready'}`
           : isManufacturing || isReferences
             ? 'subpage-shell'
             : 'site-shell'
