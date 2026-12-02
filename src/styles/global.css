@@ -281,10 +281,10 @@ img {
 
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(18px);
   transition:
-    opacity 600ms ease,
-    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 680ms ease,
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scroll-reveal.is-visible {
@@ -298,13 +298,26 @@ img {
 ) {
   opacity: 1;
   visibility: hidden;
-  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scroll-reveal.is-visible:has(
   :where(.hero__card-linework, .accordion__background, .technical-card, .company__guarantee, .company__story-background, .team-card, .partner-card, .contact-card__background)
 ) {
   visibility: visible;
+}
+
+.scroll-reveal:has(.contact-card__background)
+  .contact-card
+  > :not(.contact-card__background) {
+  opacity: 0;
+  transition: opacity 680ms ease;
+}
+
+.scroll-reveal.is-visible:has(.contact-card__background)
+  .contact-card
+  > :not(.contact-card__background) {
+  opacity: 1;
 }
 
 .landing-shell,
@@ -2583,6 +2596,13 @@ h2 {
     transform: none;
     transition: none;
     visibility: visible;
+  }
+
+  .scroll-reveal:has(.contact-card__background)
+    .contact-card
+    > :not(.contact-card__background) {
+    opacity: 1;
+    transition: none;
   }
 
   .technology__product-stage {
