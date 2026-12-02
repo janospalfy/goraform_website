@@ -39,12 +39,9 @@ port `3001`. `PORT` can override the API server port.
 
 ## Contact form and email configuration
 
-The contact form is intentionally disabled until the privacy policy URL and
-approved consent text are provided. To enable it, set:
-
-- `VITE_CONTACT_FORM_ENABLED=true`
-- `VITE_PRIVACY_POLICY_URL` to a relative path or HTTP(S) URL
-- `VITE_CONTACT_CONSENT_TEXT` to the approved consent wording
+The contact form is displayed without client-side configuration. If email
+delivery is not configured, submissions show an error and retain the entered
+information.
 
 The `/api/contact` endpoint validates the request on the server and sends no
 success response unless the SMTP server accepts the message. Configure these
@@ -72,8 +69,7 @@ directed to the visitor's address.
 
 If SMTP is absent, invalid, or rejects the message, the endpoint returns an
 explicit error. Configure server-side values in the hosting environment; do
-not commit credentials or add them to `VITE_` variables. Update the Vercel
-environment variables and redeploy after changing client-side `VITE_` values.
+not commit credentials or add them to `VITE_` variables.
 
 The standalone Node server serves the built Vite site and the same contact API:
 
@@ -101,7 +97,7 @@ canonical domain, verify it in Google Search Console and submit
 `https://goraform.hu/sitemap.xml`. Indexing and ranking are not guaranteed.
 
 The `/adatkezeles` privacy page is noindex and has outstanding legal details.
-Complete and review those details with qualified counsel before enabling the
+Complete and review those details with qualified counsel before using the
 contact form in production.
 
 ## Cookie consent and analytics

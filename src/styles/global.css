@@ -1474,17 +1474,6 @@ h2 {
   flex: 0 0 auto;
 }
 
-.contact-card__notice {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 16px;
-  border-left: 2px solid var(--color-red);
-  padding: 8px 12px;
-  color: var(--color-mint);
-  font-size: 0.7rem;
-  line-height: 1.5;
-}
-
 .contact-form {
   position: relative;
   z-index: 1;
