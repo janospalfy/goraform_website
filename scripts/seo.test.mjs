@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
+import process from 'node:process';
 import { test } from 'node:test';
 import { URL } from 'node:url';
 
@@ -12,6 +13,10 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
   assert.ok(urls.length > 0);
   const titles = new Set();
   const descriptions = new Set();
+  const socialPreviewUrl = new URL(
+    '/social-preview.png',
+    process.env.SOCIAL_PREVIEW_ORIGIN ?? 'https://goraform.hu',
+  ).href;
   const image = await readFile('dist/social-preview.png');
   assert.deepEqual(
     image.subarray(0, 8),
@@ -30,7 +35,7 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
     assert.ok(html.includes(`<meta property="og:url" content="${url}" />`));
     assert.ok(
       html.includes(
-        '<meta property="og:image" content="https://goraform.hu/social-preview.png" />',
+        `<meta property="og:image" content="${socialPreviewUrl}" />`,
       ),
     );
     assert.match(
@@ -39,7 +44,7 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
     );
     assert.ok(
       html.includes(
-        '<meta name="twitter:image" content="https://goraform.hu/social-preview.png" />',
+        `<meta name="twitter:image" content="${socialPreviewUrl}" />`,
       ),
     );
     const title = html.match(/<title>(.*?)<\/title>/)?.[1];

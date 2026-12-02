@@ -86,7 +86,9 @@ The canonical site URL is `https://goraform.hu`. The production build creates
 page-specific HTML metadata for the home, manufacturing, and references pages,
 plus a noindex 404 page. `public/robots.txt` and `public/sitemap.xml` advertise
 those URLs. The 1200×630 social preview image is `public/social-preview.png`;
-its public URL uses the canonical domain. Update the SEO metadata in
+its public URL uses the canonical domain by default. The Vercel build sets
+`SOCIAL_PREVIEW_ORIGIN` to the demo domain so its shared links use the image
+hosted there. Update that setting if the demo domain changes. Update the SEO metadata in
 `src/lib/seo.ts` and the sitemap together when pages or the canonical domain
 change.
 

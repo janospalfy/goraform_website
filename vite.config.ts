@@ -8,6 +8,10 @@ import { contactEmail } from './src/lib/site.ts';
 
 function seoTags(path: string): string {
   const meta = getPageMeta(path);
+  const socialPreviewUrl = new URL(
+    '/social-preview.png',
+    process.env.SOCIAL_PREVIEW_ORIGIN ?? siteUrl,
+  ).href;
   const escape = (value: string) =>
     value
       .replaceAll('&', '&amp;')
@@ -22,13 +26,13 @@ function seoTags(path: string): string {
     '<meta property="og:site_name" content="Goraform" />',
     `<meta property="og:title" content="${escape(meta.title)}" />`,
     `<meta property="og:description" content="${escape(meta.description)}" />`,
-    `<meta property="og:image" content="${siteUrl}/social-preview.png" />`,
+    `<meta property="og:image" content="${escape(socialPreviewUrl)}" />`,
     '<meta property="og:image:type" content="image/png" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
     '<meta property="og:image:alt" content="Goraform – Where innovation forms" />',
     '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:image" content="${siteUrl}/social-preview.png" />`,
+    `<meta name="twitter:image" content="${escape(socialPreviewUrl)}" />`,
   ];
   if (meta.canonical) {
     tags.push(`<link rel="canonical" href="${escape(meta.canonical)}" />`);

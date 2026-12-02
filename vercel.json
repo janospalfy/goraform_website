@@ -1,4 +1,5 @@
 {
+  "buildCommand": "SOCIAL_PREVIEW_ORIGIN=https://goraform-website.vercel.app npm run build",
   "rewrites": [
     {
       "source": "/gyartas",
