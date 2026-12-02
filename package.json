@@ -15,6 +15,7 @@
     "start": "node --env-file-if-exists=.env.local dist-server/server/index.js",
     "test:contact": "npm run build:server && node --test dist-server/server/contact-validation.test.js dist-server/server/contact-email.test.js dist-server/server/contact-handler.test.js",
     "test:seo": "node --test scripts/seo.test.mjs",
+    "test:styles": "npm run build && node --test scripts/styles.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
