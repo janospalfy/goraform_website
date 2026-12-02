@@ -1,4 +1,3 @@
-import { Menu, X } from 'lucide-react';
 import Lenis from 'lenis';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { assets } from '../../lib/assets';
@@ -13,12 +12,6 @@ function SiteHeader() {
   const pendingAnchorRef = useRef<string | null>(null);
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const isLanding = path === '/';
-  const isDark =
-    isLanding ||
-    path === '/gyartas' ||
-    path === '/referenciak' ||
-    path === '/adatkezeles';
-
   useEffect(() => {
     const sectionIds = [
       ...navigationItems
@@ -144,12 +137,12 @@ function SiteHeader() {
   return (
     <>
       <div
-        className={`site-header-spacer${isDark ? ' site-header-spacer--dark' : ''}`}
+        className="site-header-spacer site-header-spacer--dark"
         aria-hidden="true"
       />
       <header
         ref={headerRef}
-        className={`site-header${isDark ? ' site-header--dark' : ''}${scrolled ? ' is-scrolled' : ''}`}
+        className={`site-header site-header--dark${scrolled ? ' is-scrolled' : ''}`}
       >
         <div className="site-header__inner">
           <a
@@ -176,19 +169,13 @@ function SiteHeader() {
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {isDark ? (
-              <img
-                src={assets.mobileMenuIcon}
-                alt=""
-                width="46"
-                height="13"
-                aria-hidden="true"
-              />
-            ) : menuOpen ? (
-              <X aria-hidden="true" />
-            ) : (
-              <Menu aria-hidden="true" />
-            )}
+            <img
+              src={assets.mobileMenuIcon}
+              alt=""
+              width="46"
+              height="13"
+              aria-hidden="true"
+            />
           </button>
 
           <div
