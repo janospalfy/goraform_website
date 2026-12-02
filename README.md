@@ -85,8 +85,10 @@ Rackhost shared web hosting.
 The canonical site URL is `https://goraform.hu`. The production build creates
 page-specific HTML metadata for the home, manufacturing, and references pages,
 plus a noindex 404 page. `public/robots.txt` and `public/sitemap.xml` advertise
-those URLs. Update the SEO metadata in `src/lib/seo.ts` and the sitemap together
-when pages or the canonical domain change.
+those URLs. The 1200×630 social preview image is `public/social-preview.png`;
+its public URL uses the canonical domain. Update the SEO metadata in
+`src/lib/seo.ts` and the sitemap together when pages or the canonical domain
+change.
 
 The site renders its page content with JavaScript, which Google must execute to
 index the content. Both subpages currently include placeholder text; replace it

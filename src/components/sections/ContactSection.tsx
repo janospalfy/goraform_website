@@ -2,10 +2,11 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { assets } from '../../lib/assets';
+import { contactEmail } from '../../lib/site';
 
 const details = [
   { label: 'GORAFORM Kft.' },
-  { label: 'info@goraform.hu', href: 'mailto:info@goraform.hu' },
+  { label: contactEmail, href: `mailto:${contactEmail}` },
   { label: '+36 (30) 123-4567', href: 'tel:+36301234567' },
   { label: 'Magyarország' },
 ];
@@ -52,7 +53,7 @@ function ContactSection() {
       if (!response.ok) {
         setErrorMessage(
           resultError === 'email_not_configured'
-            ? 'Az üzenetküldés még nincs konfigurálva. Kérjük, írjon közvetlenül az info@goraform.hu címre.'
+            ? `Az üzenetküldés még nincs konfigurálva. Kérjük, írjon közvetlenül az ${contactEmail} címre.`
             : 'Az üzenetet nem sikerült elküldeni. Kérjük, próbálja újra később.',
         );
         setSubmitState('error');
@@ -64,7 +65,7 @@ function ContactSection() {
     } catch (error) {
       console.error('Contact form request failed.', error);
       setErrorMessage(
-        'A kapcsolat nem érhető el. Kérjük, írjon közvetlenül az info@goraform.hu címre.',
+        `A kapcsolat nem érhető el. Kérjük, írjon közvetlenül az ${contactEmail} címre.`,
       );
       setSubmitState('error');
     }

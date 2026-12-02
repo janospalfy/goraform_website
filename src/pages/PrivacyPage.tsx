@@ -1,3 +1,5 @@
+import { contactEmail } from '../lib/site';
+
 function PrivacyPage() {
   return (
     <main className="privacy-page">
@@ -10,7 +12,7 @@ function PrivacyPage() {
             <br />
             Székhely: 2600 Vác, Hattyú utca 47. B. ép. 1. em. 2. ajtó
             <br />
-            E-mail: <a href="mailto:info@goraform.hu">info@goraform.hu</a>
+            E-mail: <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
           </p>
         </section>
 
@@ -85,7 +87,7 @@ function PrivacyPage() {
             adathordozhatósághoz való jogával. Hozzájáruláson alapuló
             adatkezelés esetén hozzájárulását bármikor visszavonhatja; ez nem
             érinti a visszavonás előtti adatkezelés jogszerűségét. Kérelmét az{' '}
-            <a href="mailto:info@goraform.hu">info@goraform.hu</a> címre
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a> címre
             küldheti.
           </p>
           <p>

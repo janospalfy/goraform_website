@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { getPageMeta, pageMeta, siteUrl } from './src/lib/seo.ts';
+import { contactEmail } from './src/lib/site.ts';
 
 function seoTags(path: string): string {
   const meta = getPageMeta(path);
@@ -21,6 +22,13 @@ function seoTags(path: string): string {
     '<meta property="og:site_name" content="Goraform" />',
     `<meta property="og:title" content="${escape(meta.title)}" />`,
     `<meta property="og:description" content="${escape(meta.description)}" />`,
+    `<meta property="og:image" content="${siteUrl}/social-preview.png" />`,
+    '<meta property="og:image:type" content="image/png" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Goraform – Where innovation forms" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:image" content="${siteUrl}/social-preview.png" />`,
   ];
   if (meta.canonical) {
     tags.push(`<link rel="canonical" href="${escape(meta.canonical)}" />`);
@@ -33,7 +41,7 @@ function seoTags(path: string): string {
         '@type': 'Organization',
         name: 'GORAFORM Kft.',
         url: siteUrl,
-        email: 'info@goraform.hu',
+        email: contactEmail,
       })}</script>`,
     );
   }

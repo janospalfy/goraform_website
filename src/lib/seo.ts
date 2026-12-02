@@ -9,7 +9,7 @@ export const siteUrl = 'https://goraform.hu';
 
 export const pageMeta: Record<string, PageMeta> = {
   '/': {
-    title: 'Goraform – Csúszózsalu technológia magasépítéshez',
+    title: 'Goraform – Újgenerációs magasépítési technológia',
     description:
       'A Goraform moduláris acél csúszózsalu-rendszerei mérnöki megoldást kínálnak magasbetonszerkezetek gyors és hatékony kivitelezéséhez.',
     canonical: `${siteUrl}/`,
