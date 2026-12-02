@@ -1,5 +1,5 @@
 import buildingCutout from '../assets/figma/building-cutout.png';
-import brandLinework from '../assets/figma/brand-linework.svg';
+import brandLinework from '../assets/figma/brand-linework.svg?inline';
 import contactPanel from '../assets/figma/contact-panel.svg';
 import dropdownCardClosed from '../assets/figma/dropdown-card-closed.svg';
 import dropdownCardOpen from '../assets/figma/dropdown-card-open.svg';

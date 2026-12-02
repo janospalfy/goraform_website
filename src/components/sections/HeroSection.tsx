@@ -28,11 +28,12 @@ function HeroSection() {
             </p>
           </div>
           <div className="hero__card">
-            <div
-              className="hero__card-linework"
-              style={{ borderImageSource: `url("${assets.brandLinework}")` }}
-              aria-hidden="true"
-            />
+            <div className="hero__card-linework" aria-hidden="true">
+              <div
+                className="hero__card-linework-shape"
+                style={{ borderImageSource: `url("${assets.brandLinework}")` }}
+              />
+            </div>
             <h2>Innovatív csúszózsalu technológia a modern építőiparban.</h2>
             <div className="hero__card-description">
               <img src={assets.partnerSymbol} alt="" width="23" height="23" />
