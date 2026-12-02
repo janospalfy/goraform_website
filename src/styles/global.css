@@ -2134,6 +2134,10 @@ h2 {
     padding: 60px 0 48px;
   }
 
+  .technology > .scroll-reveal.is-visible {
+    transform: none;
+  }
+
   .technology__layout {
     display: flex;
     flex-direction: column;

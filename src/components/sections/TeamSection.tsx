@@ -2,7 +2,7 @@ import { assets } from '../../lib/assets';
 
 const leaders = [
   {
-    name: 'Forizs Dániel',
+    name: 'Fórizs Dániel',
     role: 'Ügyvezető Igazgató & Alapító (CEO)',
     description:
       'Stratégiai irányítás, cégvezetés és a technológiai fejlesztési irányok meghatározása.',
