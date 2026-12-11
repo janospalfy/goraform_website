@@ -168,9 +168,10 @@ using the Node API.
    Rackhost SMTP delivery must be verified on the chosen hosting package; they
    are not established by the local build.
 
-Point `goraform.com`, `www.goraform.com`, `goraform.hu` and
-`www.goraform.hu` to this hosting site and enable HTTPS certificates for all
-four hostnames. The included `.htaccess` redirects the three aliases to
+Point `goraform.com`, `goraform.hu`, `goraform.eu`, `goraform.info`,
+`goraform.net`, `goraform.org` and their `www.` variants to this hosting site
+and enable HTTPS certificates for all hostnames. The included `.htaccess`
+redirects every alias (including `www.goraform.com`) to
 `https://goraform.com`, retaining the path, query and request method. Enable
 HTTP-to-HTTPS redirection for the primary domain in Rackhost's hosting settings;
 the `.htaccess` does not assume how Rackhost handles TLS behind a proxy. Verify

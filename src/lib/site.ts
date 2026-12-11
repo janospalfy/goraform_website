@@ -1,6 +1,6 @@
 import type { Language } from '../types/language';
 
-export const contactEmail = 'info@goraform.hu';
+export const contactEmail = 'info@goraform.com';
 export const contactPhone = {
   label: '+36 70 306 3367',
   href: 'tel:+36703063367',

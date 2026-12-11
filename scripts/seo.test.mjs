@@ -93,7 +93,7 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
         /<script type="application\/ld\+json">(.*?)<\/script>/,
       )?.[1];
       assert.ok(structuredData);
-      assert.equal(JSON.parse(structuredData).email, 'info@goraform.hu');
+      assert.equal(JSON.parse(structuredData).email, 'info@goraform.com');
     }
     if (pathname === '/en') {
       assert.equal(title, 'Goraform – Next-Generation Building Technology');
