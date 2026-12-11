@@ -94,7 +94,6 @@ const domesticSupply = {
 
 function Subpage() {
   const language = getLanguage(window.location.pathname);
-  const isEnglish = language === 'en';
   const content = pageContent[language];
 
   return (
@@ -118,7 +117,7 @@ function Subpage() {
         <div className="container">
           <p className="eyebrow">{content.eyebrow}</p>
 
-          <div className="subpage-accordions">
+          <div className="subpage-details">
             {manufacturingDetails[language].map((feature) => (
               <div key={feature.title} className="subpage-detail">
                 <h3>{feature.title}</h3>

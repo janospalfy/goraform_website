@@ -2038,27 +2038,27 @@ h2 {
   background: var(--color-sand);
 }
 
-.subpage-content__intro {
-  max-width: 852px;
-  min-height: 146px;
-  margin-bottom: 30px;
+.subpage-content .eyebrow {
+  margin-bottom: 48px;
 }
 
-.subpage-content__intro .eyebrow {
-  margin-bottom: 30px;
+.subpage-details {
+  display: grid;
+  gap: 32px;
+  margin-bottom: 54px;
 }
 
-.subpage-content__intro h2 {
-  font-size: 28px;
-  letter-spacing: 0.56px;
+.subpage-detail h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 22px;
   line-height: 1.2;
 }
 
-.subpage-accordions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 10px;
-  margin-bottom: 54px;
+.subpage-detail p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .manufacturing-highlight {
@@ -2642,12 +2642,7 @@ h2 {
     padding-top: 72px;
   }
 
-  .subpage-content__intro {
-    margin-bottom: 34px;
-  }
-
-  .subpage-accordions {
-    grid-template-columns: 1fr;
+  .subpage-details {
     margin-bottom: 56px;
   }
 }
