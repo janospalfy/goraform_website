@@ -116,16 +116,7 @@ function Subpage() {
 
       <section className="subpage-content section">
         <div className="container">
-          <div className="subpage-content__intro">
-            <p className="eyebrow">{content.eyebrow}</p>
-            <h2>
-              {language === 'vi'
-                ? 'Đổi mới kỹ thuật — giải pháp mô-đun dựa trên kinh nghiệm thực tế, được thiết kế để tối ưu hóa thời gian.'
-                : isEnglish
-                  ? 'Engineering innovation — modular solutions shaped by real-world experience and designed for optimal time management.'
-                  : 'Mérnöki innováció — A valós piaci tapasztalatokra tervezett moduláris megoldás az optimális időgazdálkodásért.'}
-            </h2>
-          </div>
+          <p className="eyebrow">{content.eyebrow}</p>
 
           <div className="subpage-accordions">
             {manufacturingDetails[language].map((feature) => (
