@@ -14,6 +14,7 @@ const leaders = {
       name: 'Sopronyi Gábor',
       role: 'Műszaki és helyszíni szolgáltatások igazgatója (DFS) &\u00a0Alapító',
       description: 'Logisztika és helyszíni operáció szakmai vezetője.',
+      portrait: assets.portraitSopronyiGabor,
     },
     {
       name: 'Cseh András',
@@ -48,6 +49,7 @@ const leaders = {
       name: 'Gábor Sopronyi',
       role: 'Director of Engineering and Field Services (DFS) &\u00a0Founder',
       description: 'Professional lead for logistics and on-site operations.',
+      portrait: assets.portraitSopronyiGabor,
     },
     {
       name: 'András Cseh',
@@ -83,6 +85,7 @@ const leaders = {
       role: 'Giám đốc kỹ thuật và dịch vụ hiện trường (DFS) &\u00a0nhà sáng lập',
       description:
         'Phụ trách chuyên môn về hậu cần và vận hành tại công trường.',
+      portrait: assets.portraitSopronyiGabor,
     },
     {
       name: 'Cseh András',

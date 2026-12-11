@@ -21,6 +21,7 @@ import portraitForizsDaniel from '../assets/figma/portrait-forizs-daniel.png';
 import portraitHeviziGabor from '../assets/figma/portrait-hevizi-gabor.png';
 import portraitNguyenTrongHoangNguyen from '../assets/figma/portrait-nguyen-trong-hoang-nguyen.png';
 import portraitCsehAndras from '../assets/figma/portrait-cseh-andras.png';
+import portraitSopronyiGabor from '../assets/figma/portrait-sopronyi-gabor.png';
 import sectionShape from '../assets/figma/section-shape.svg';
 import teamPlaceholder from '../assets/figma/rectangle5610.svg';
 import shapeUnion from '../assets/figma/shape-union.svg';
@@ -49,6 +50,7 @@ export const assets = {
   portraitHeviziGabor,
   portraitNguyenTrongHoangNguyen,
   portraitCsehAndras,
+  portraitSopronyiGabor,
   sectionShape,
   teamPlaceholder,
   shapeUnion,
