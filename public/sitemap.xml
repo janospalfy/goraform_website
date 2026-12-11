@@ -7,6 +7,15 @@
     <loc>https://goraform.hu/gyartas</loc>
   </url>
   <url>
-    <loc>https://goraform.hu/referenciak</loc>
+    <loc>https://goraform.hu/en</loc>
+  </url>
+  <url>
+    <loc>https://goraform.hu/en/manufacturing</loc>
+  </url>
+  <url>
+    <loc>https://goraform.hu/vi</loc>
+  </url>
+  <url>
+    <loc>https://goraform.hu/vi/san-xuat</loc>
   </url>
 </urlset>

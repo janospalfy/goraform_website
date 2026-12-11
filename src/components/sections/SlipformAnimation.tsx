@@ -2,10 +2,13 @@ import { useEffect, useId, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { assets } from '../../lib/assets';
+import { getLanguage } from '../../lib/language';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function SlipformAnimation() {
+  const isEnglish = getLanguage(window.location.pathname) === 'en';
+  const isVietnamese = getLanguage(window.location.pathname) === 'vi';
   const clipId = useId();
   const productRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -131,7 +134,13 @@ function SlipformAnimation() {
           className="technology__product-art"
           viewBox="0 0 1600 1800"
           role="img"
-          aria-label="A Goraform moduláris acél csúszózsalu-rendszere az épülő betonszerkezeten"
+          aria-label={
+            isVietnamese
+              ? 'Hệ thống cốp pha trượt bằng thép mô-đun GORAFORM trên công trình đang xây dựng'
+              : isEnglish
+                ? 'GORAFORM modular steel slipform system on a building under construction'
+                : 'A Goraform moduláris acél csúszózsalu-rendszere az épülő betonszerkezeten'
+          }
         >
           <defs>
             <linearGradient

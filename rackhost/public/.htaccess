@@ -1,0 +1,8 @@
+Options -Indexes
+DirectorySlash Off
+RewriteEngine On
+
+RewriteRule ^api/contact/?$ api/contact.php [L]
+RewriteRule ^(gyartas|adatkezeles|en|en/manufacturing|en/privacy|vi|vi/san-xuat|vi/bao-mat)/?$ $1/index.html [L]
+
+ErrorDocument 404 /404.html

@@ -1,7 +1,119 @@
+import britishFlag from 'flag-icons/flags/4x3/gb.svg';
+import hungarianFlag from 'flag-icons/flags/4x3/hu.svg';
+import vietnameseFlag from 'flag-icons/flags/4x3/vn.svg';
 import Lenis from 'lenis';
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { assets } from '../../lib/assets';
-import { navigationItems } from '../../lib/site';
+import {
+  getLanguage,
+  getLocalizedPath,
+  saveLanguagePreference,
+  type Language,
+} from '../../lib/language';
+import { getNavigationItems } from '../../lib/site';
+
+function LanguageFlag({ language }: { language: Language }) {
+  return (
+    <img
+      className="site-header__language-flag"
+      src={{ hu: hungarianFlag, en: britishFlag, vi: vietnameseFlag }[language]}
+      alt=""
+      width="20"
+      height="15"
+    />
+  );
+}
+
+function LanguageSelector({
+  language,
+  path,
+  layout,
+}: {
+  language: Language;
+  path: string;
+  layout: 'desktop' | 'mobile';
+}) {
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const languageRef = useRef<HTMLDivElement>(null);
+  const languageToggleRef = useRef<HTMLButtonElement>(null);
+  const optionsId = useId();
+  const isEnglish = language === 'en';
+  const languageNames = { hu: 'Magyar', en: 'English', vi: 'Tiếng Việt' };
+  const countryCodes = { hu: 'HU', en: 'EN', vi: 'VN' };
+
+  useEffect(() => {
+    if (!languageOpen) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !languageRef.current?.contains(event.target)
+      ) {
+        setLanguageOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setLanguageOpen(false);
+        languageToggleRef.current?.focus();
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [languageOpen]);
+
+  return (
+    <div
+      ref={languageRef}
+      className={`site-header__language site-header__language--${layout}`}
+    >
+      <button
+        ref={languageToggleRef}
+        type="button"
+        className="site-header__language-toggle"
+        aria-label={
+          language === 'vi'
+            ? 'Chọn ngôn ngữ, ngôn ngữ hiện tại: Tiếng Việt'
+            : isEnglish
+              ? 'Choose language, current language: English'
+              : 'Nyelvválasztó, jelenlegi nyelv: magyar'
+        }
+        aria-expanded={languageOpen}
+        aria-controls={optionsId}
+        onClick={() => setLanguageOpen((open) => !open)}
+      >
+        <LanguageFlag language={language} />
+      </button>
+      <div
+        id={optionsId}
+        className="site-header__language-options"
+        hidden={!languageOpen}
+      >
+        {(['hu', 'en', 'vi'] as const)
+          .filter((option) => option !== language)
+          .map((option) => (
+            <a
+              key={option}
+              href={getLocalizedPath(path, option)}
+              lang={option}
+              aria-label={languageNames[option]}
+              onClick={() => saveLanguagePreference(option)}
+            >
+              <LanguageFlag language={option} />
+              <span aria-hidden="true">{countryCodes[option]}</span>
+            </a>
+          ))}
+      </div>
+    </div>
+  );
+}
 
 function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,14 +123,15 @@ function SiteHeader() {
   const menuToggleRef = useRef<HTMLButtonElement>(null);
   const pendingAnchorRef = useRef<string | null>(null);
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  const isLanding = path === '/';
+  const language = getLanguage(path);
+  const isEnglish = language === 'en';
+  const isVietnamese = language === 'vi';
+  const home = language === 'hu' ? '/' : `/${language}`;
+  const isLanding = path === '/' || path === '/en' || path === '/vi';
+  const navigationItems = getNavigationItems(language);
+
   useEffect(() => {
-    const sectionIds = [
-      ...navigationItems
-        .filter((item) => item.href.startsWith('/#'))
-        .map((item) => item.href.slice(2)),
-      'kapcsolat',
-    ];
+    const sectionIds = ['technologia', 'rolunk', 'partnereink', 'kapcsolat'];
     const sections = isLanding
       ? sectionIds
           .map((id) => document.getElementById(id))
@@ -83,7 +196,9 @@ function SiteHeader() {
 
     const desktopQuery = window.matchMedia('(min-width: 1320px)');
     function handleDesktopChange(event: MediaQueryListEvent) {
-      if (event.matches) setMenuOpen(false);
+      if (event.matches) {
+        setMenuOpen(false);
+      }
     }
 
     window.addEventListener('keydown', handleKeyDown);
@@ -147,8 +262,14 @@ function SiteHeader() {
         <div className="site-header__inner">
           <a
             className="brand"
-            href="/"
-            aria-label="Goraform – főoldal"
+            href={home}
+            aria-label={
+              isVietnamese
+                ? 'Goraform – trang chủ'
+                : isEnglish
+                  ? 'Goraform – home'
+                  : 'Goraform – főoldal'
+            }
             onClick={() => setMenuOpen(false)}
           >
             <img
@@ -164,7 +285,19 @@ function SiteHeader() {
             ref={menuToggleRef}
             className="site-header__menu-toggle"
             type="button"
-            aria-label={menuOpen ? 'Menü bezárása' : 'Menü megnyitása'}
+            aria-label={
+              isVietnamese
+                ? menuOpen
+                  ? 'Đóng menu'
+                  : 'Mở menu'
+                : isEnglish
+                  ? menuOpen
+                    ? 'Close menu'
+                    : 'Open menu'
+                  : menuOpen
+                    ? 'Menü bezárása'
+                    : 'Menü megnyitása'
+            }
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
             onClick={() => setMenuOpen((open) => !open)}
@@ -182,7 +315,17 @@ function SiteHeader() {
             className={`site-header__navigation${menuOpen ? ' is-open' : ''}`}
             data-lenis-prevent
           >
-            <nav id="primary-navigation" aria-label="Fő navigáció">
+            <nav
+              id="primary-navigation"
+              aria-label={
+                isVietnamese
+                  ? 'Điều hướng chính'
+                  : isEnglish
+                    ? 'Main navigation'
+                    : 'Fő navigáció'
+              }
+              data-language={language}
+            >
               {navigationItems.map((item) => (
                 <a
                   key={item.href}
@@ -191,7 +334,7 @@ function SiteHeader() {
                   aria-current={
                     item.href === path
                       ? 'page'
-                      : item.href === `/#${activeSection}`
+                      : item.href === `${home}#${activeSection}`
                         ? 'location'
                         : undefined
                   }
@@ -201,7 +344,7 @@ function SiteHeader() {
               ))}
               <a
                 className="button button--outline site-header__contact"
-                href={isLanding ? '#kapcsolat' : '/#kapcsolat'}
+                href={isLanding ? '#kapcsolat' : `${home}#kapcsolat`}
                 onClick={handleNavigationClick}
                 aria-current={
                   activeSection === 'kapcsolat' ? 'location' : undefined
@@ -210,8 +353,20 @@ function SiteHeader() {
                 <span className="button__symbol" aria-hidden="true">
                   <img src={assets.mobileContactSymbol} alt="" />
                 </span>
-                kapcsolat
+                {isVietnamese ? 'Liên hệ' : isEnglish ? 'Contact' : 'kapcsolat'}
               </a>
+              <LanguageSelector
+                language={language}
+                path={path}
+                layout="desktop"
+              />
+              {menuOpen && (
+                <LanguageSelector
+                  language={language}
+                  path={path}
+                  layout="mobile"
+                />
+              )}
             </nav>
           </div>
         </div>

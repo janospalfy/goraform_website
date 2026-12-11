@@ -10,6 +10,7 @@ import PrivacyPage from './pages/PrivacyPage';
 import Subpage from './pages/Subpage';
 import { usePageMeta } from './hooks/usePageMeta';
 import useScrollReveal from './hooks/useScrollReveal';
+import { getLanguage } from './lib/language';
 import { getPageMeta } from './lib/seo';
 
 function App() {
@@ -17,6 +18,16 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isLoaderFontReady, setIsLoaderFontReady] = useState(false);
   const [cookieSettingsRequest, setCookieSettingsRequest] = useState(0);
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const isEnglish = getLanguage(path) === 'en';
+  const isVietnamese = getLanguage(path) === 'vi';
+  const isLanding = path === '/' || path === '/en' || path === '/vi';
+  const isManufacturing =
+    path === '/gyartas' ||
+    path === '/en/manufacturing' ||
+    path === '/vi/san-xuat';
+  const isPrivacy =
+    path === '/adatkezeles' || path === '/en/privacy' || path === '/vi/bao-mat';
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
@@ -69,15 +80,26 @@ function App() {
     };
 
     const headingFontReady = loadFont(
-      '400 18px Mattone',
-      'GORAFORM Újgenerációs magasépítési technológia',
+      isVietnamese ? '400 18px "Be Vietnam Pro Heading"' : '400 18px Mattone',
+      isVietnamese
+        ? 'GORAFORM Công nghệ xây dựng thế hệ mới'
+        : isEnglish
+          ? 'GORAFORM Next-Generation Building Technology'
+          : 'GORAFORM Újgenerációs magasépítési technológia',
     ).then(() => {
       if (!cancelled) setIsLoaderFontReady(true);
     });
     const bodyFontReady = loadFont(
-      '500 16px "Open Sauce Sans"',
-      'Innovatív csúszózsalu technológia',
+      isVietnamese ? '500 16px "Be Vietnam Pro"' : '500 16px "Open Sauce Sans"',
+      isVietnamese
+        ? 'Công nghệ ván khuôn trượt tiên tiến'
+        : isEnglish
+          ? 'Innovative slipform technology'
+          : 'Innovatív csúszózsalu technológia',
     );
+    const menuFontReady = isVietnamese
+      ? loadFont('700 16px "Be Vietnam Pro Heading"', 'Công nghệ Sản xuất')
+      : undefined;
     const heroImage =
       document.querySelector<HTMLImageElement>('.hero__visual img');
     const heroImageReady = heroImage?.decode().catch((error: unknown) => {
@@ -92,21 +114,18 @@ function App() {
       if (!cancelled) setIsLoaderFontReady(true);
       finishLoading();
     }, 1500);
-    void Promise.all([headingFontReady, bodyFontReady, heroImageReady]).then(
-      finishLoading,
-    );
+    void Promise.all([
+      headingFontReady,
+      bodyFontReady,
+      menuFontReady,
+      heroImageReady,
+    ]).then(finishLoading);
 
     return () => {
       cancelled = true;
       window.clearTimeout(timeout);
     };
-  }, []);
-
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
-  const isLanding = path === '/';
-  const isManufacturing = path === '/gyartas';
-  const isReferences = path === '/referenciak';
-  const isPrivacy = path === '/adatkezeles';
+  }, [isEnglish, isVietnamese]);
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -151,9 +170,7 @@ function App() {
   const page = isLanding ? (
     <LandingPage />
   ) : isManufacturing ? (
-    <Subpage kind="manufacturing" />
-  ) : isReferences ? (
-    <Subpage kind="references" />
+    <Subpage />
   ) : isPrivacy ? (
     <PrivacyPage />
   ) : (
@@ -168,7 +185,7 @@ function App() {
       className={
         isLanding
           ? `landing-shell${isLoading ? '' : ' is-ready'}`
-          : isManufacturing || isReferences
+          : isManufacturing
             ? 'subpage-shell'
             : 'site-shell'
       }
@@ -184,7 +201,13 @@ function App() {
       />
       <div
         aria-hidden={!isLoading}
-        aria-label="Az oldal betöltése"
+        aria-label={
+          isVietnamese
+            ? 'Đang tải trang'
+            : isEnglish
+              ? 'Loading page'
+              : 'Az oldal betöltése'
+        }
         className={`page-loader${isLoading ? '' : ' page-loader--hidden'}`}
         role="status"
       >

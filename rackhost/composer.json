@@ -1,0 +1,10 @@
+{
+  "name": "goraform/contact",
+  "description": "Rackhost contact form dependencies",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "ext-openssl": "*",
+    "phpmailer/phpmailer": "^7.3"
+  }
+}

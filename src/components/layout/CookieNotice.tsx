@@ -4,6 +4,7 @@ import {
   disableAnalytics,
   enableAnalytics,
 } from '../../lib/analytics';
+import { getLanguage } from '../../lib/language';
 
 const storageKey = 'goraform-analytics-consent';
 const consentLifetime = 180 * 24 * 60 * 60 * 1000;
@@ -64,6 +65,8 @@ function readConsent(): { consent: Consent | null; error: boolean } {
 }
 
 function CookieNotice({ forceOpen }: CookieNoticeProps) {
+  const isEnglish = getLanguage(window.location.pathname) === 'en';
+  const isVietnamese = getLanguage(window.location.pathname) === 'vi';
   const [initial] = useState(readConsent);
   const [consent, setConsent] = useState(initial.consent);
   const [open, setOpen] = useState(forceOpen || !initial.consent);
@@ -156,15 +159,39 @@ function CookieNotice({ forceOpen }: CookieNoticeProps) {
       aria-labelledby="cookie-notice-title"
       data-lenis-prevent
     >
-      <h2 id="cookie-notice-title">Adatvédelmi és süti (cookie) beállítások</h2>
+      <h2 id="cookie-notice-title">
+        {isVietnamese
+          ? 'Cài đặt quyền riêng tư và cookie'
+          : isEnglish
+            ? 'Privacy and cookie settings'
+            : 'Adatvédelmi és süti (cookie) beállítások'}
+      </h2>
       <p>
-        A Google Analytics sütijei a látogatottság mérésére szolgálnak.
-        Használatuk önkéntes, választása a láblécben módosítható.{'\u00a0'}
-        <a href="/adatkezeles">Részletek</a>
+        {isVietnamese
+          ? 'Cookie Google Analytics không thiết yếu và chỉ hoạt động khi bạn đồng ý. Trong lần truy cập đầu tiên, “Từ chối tất cả” sẽ tắt chúng chỉ bằng một lần nhấp; bạn có thể thay đổi lựa chọn ở chân trang hoặc xóa cookie trong trình duyệt.'
+          : isEnglish
+            ? 'Google Analytics cookies are non-essential and used only with consent. On your first visit, “Reject all” disables them in one click; change your choice in the footer or clear cookies in your browser.'
+            : 'A Google Analytics-sütik nem alapvetők, csak hozzájárulással működnek. Első látogatáskor a „Mindent elutasít” gombbal egy kattintással elutasíthatja őket; választását a láblécben módosíthatja, a sütiket a böngészőjében törölheti.'}
+        {'\u00a0'}
+        <a
+          href={
+            isVietnamese
+              ? '/vi/bao-mat'
+              : isEnglish
+                ? '/en/privacy'
+                : '/adatkezeles'
+          }
+        >
+          {isVietnamese ? 'Chi tiết' : isEnglish ? 'Details' : 'Részletek'}
+        </a>
       </p>
       {storageError ? (
         <p className="cookie-notice__error" role="alert">
-          A beállítást nem sikerült menteni.
+          {isVietnamese
+            ? 'Không thể lưu cài đặt của bạn.'
+            : isEnglish
+              ? 'Your settings could not be saved.'
+              : 'A beállítást nem sikerült menteni.'}
         </p>
       ) : null}
       <div className="cookie-notice__actions">
@@ -173,14 +200,22 @@ function CookieNotice({ forceOpen }: CookieNoticeProps) {
           type="button"
           onClick={() => choose(true)}
         >
-          Elfogadom
+          {isVietnamese
+            ? 'Chấp nhận tất cả'
+            : isEnglish
+              ? 'Accept all'
+              : 'Mindent elfogad'}
         </button>
         <button
           className="cookie-notice__button"
           type="button"
           onClick={() => choose(false)}
         >
-          Elutasítom
+          {isVietnamese
+            ? 'Từ chối tất cả'
+            : isEnglish
+              ? 'Reject all'
+              : 'Mindent elutasít'}
         </button>
       </div>
     </aside>

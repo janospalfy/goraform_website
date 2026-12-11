@@ -14,11 +14,14 @@
     "format:check": "prettier --check .",
     "start": "node --env-file-if-exists=.env.local dist-server/server/index.js",
     "test:contact": "npm run build:server && node --test dist-server/server/contact-validation.test.js dist-server/server/contact-email.test.js dist-server/server/contact-handler.test.js",
+    "test:contact:php": "node --test scripts/contact-php.test.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",
+    "test:language": "node --test scripts/language.test.mjs",
     "test:styles": "npm run build && node --test scripts/styles.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
+    "flag-icons": "^7.6.0",
     "gsap": "^3.13.0",
     "lenis": "^1.3.30",
     "lucide-react": "^1.85.0",

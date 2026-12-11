@@ -6,12 +6,32 @@
       "destination": "/gyartas/index.html"
     },
     {
-      "source": "/referenciak",
-      "destination": "/referenciak/index.html"
-    },
-    {
       "source": "/adatkezeles",
       "destination": "/adatkezeles/index.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/en/index.html"
+    },
+    {
+      "source": "/en/manufacturing",
+      "destination": "/en/manufacturing/index.html"
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/en/privacy/index.html"
+    },
+    {
+      "source": "/vi",
+      "destination": "/vi/index.html"
+    },
+    {
+      "source": "/vi/san-xuat",
+      "destination": "/vi/san-xuat/index.html"
+    },
+    {
+      "source": "/vi/bao-mat",
+      "destination": "/vi/bao-mat/index.html"
     }
   ]
 }

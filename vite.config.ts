@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { getPageMeta, pageMeta, siteUrl } from './src/lib/seo.ts';
+import { localizedRoutes } from './src/lib/localizedRoutes.ts';
 import { contactEmail } from './src/lib/site.ts';
 
 function seoTags(path: string): string {
@@ -22,7 +23,7 @@ function seoTags(path: string): string {
     `<meta name="description" content="${escape(meta.description)}" />`,
     `<meta name="robots" content="${meta.robots ?? 'index, follow'}" />`,
     '<meta property="og:type" content="website" />',
-    '<meta property="og:locale" content="hu_HU" />',
+    `<meta property="og:locale" content="${meta.language === 'vi' ? 'vi_VN' : meta.language === 'en' ? 'en_US' : 'hu_HU'}" />`,
     '<meta property="og:site_name" content="Goraform" />',
     `<meta property="og:title" content="${escape(meta.title)}" />`,
     `<meta property="og:description" content="${escape(meta.description)}" />`,
@@ -30,7 +31,7 @@ function seoTags(path: string): string {
     '<meta property="og:image:type" content="image/png" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="Goraform – Where innovation forms" />',
+    `<meta property="og:image:alt" content="${meta.language === 'vi' ? 'Goraform – Nơi đổi mới thành hình' : meta.language === 'en' ? 'Goraform – Where innovation forms' : 'Goraform – ahol az innováció formát ölt'}" />`,
     '<meta name="twitter:card" content="summary_large_image" />',
     `<meta name="twitter:image" content="${escape(socialPreviewUrl)}" />`,
   ];
@@ -38,7 +39,25 @@ function seoTags(path: string): string {
     tags.push(`<link rel="canonical" href="${escape(meta.canonical)}" />`);
     tags.push(`<meta property="og:url" content="${escape(meta.canonical)}" />`);
   }
-  if (path === '/') {
+  const routes = Object.values(localizedRoutes).find((route) =>
+    Object.values(route).includes(path),
+  );
+  if (routes) {
+    const absoluteUrl = (route: string) =>
+      new URL(route, siteUrl).href.replace(/\/$/, route === '/' ? '/' : '');
+    tags.push(
+      ...Object.entries(routes).map(
+        ([language, route]) =>
+          `<link rel="alternate" hreflang="${language}" href="${escape(absoluteUrl(route))}" />`,
+      ),
+    );
+    if (routes.hu === '/') {
+      tags.push(
+        `<link rel="alternate" hreflang="x-default" href="${escape(absoluteUrl('/'))}" />`,
+      );
+    }
+  }
+  if (path === '/' || path === '/en' || path === '/vi') {
     tags.push(
       `<script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org',
@@ -55,10 +74,15 @@ function seoTags(path: string): string {
 function seoPlugin(): Plugin {
   let isBuild = false;
   const replaceTags = (html: string, path: string) =>
-    html.replace(
-      /<!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/,
-      `<!-- SEO_START -->\n    ${seoTags(path)}\n    <!-- SEO_END -->`,
-    );
+    html
+      .replace(
+        /<!-- SEO_START -->[\s\S]*?<!-- SEO_END -->/,
+        `<!-- SEO_START -->\n    ${seoTags(path)}\n    <!-- SEO_END -->`,
+      )
+      .replace(
+        /<html lang="[^"]*">/,
+        `<html lang="${getPageMeta(path).language}">`,
+      );
 
   return {
     name: 'goraform-seo',
