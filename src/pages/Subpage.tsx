@@ -1,5 +1,4 @@
 import ContactSection from '../components/sections/ContactSection';
-import Accordion from '../components/ui/Accordion';
 import { assets } from '../lib/assets';
 import { getLanguage } from '../lib/language';
 
@@ -94,7 +93,6 @@ const domesticSupply = {
 };
 
 function Subpage() {
-  const [openTitle, setOpenTitle] = useState<string | null>(null);
   const language = getLanguage(window.location.pathname);
   const isEnglish = language === 'en';
   const content = pageContent[language];
@@ -131,18 +129,10 @@ function Subpage() {
 
           <div className="subpage-accordions">
             {manufacturingDetails[language].map((feature) => (
-              <Accordion
-                key={feature.title}
-                title={feature.title}
-                open={openTitle === feature.title}
-                onToggle={() =>
-                  setOpenTitle((current) =>
-                    current === feature.title ? null : feature.title,
-                  )
-                }
-              >
-                {feature.text}
-              </Accordion>
+              <div key={feature.title} className="subpage-detail">
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
             ))}
           </div>
           <aside className="manufacturing-highlight">
@@ -157,4 +147,4 @@ function Subpage() {
 }
 
 export default Subpage;
-import { useState } from 'react';
+
