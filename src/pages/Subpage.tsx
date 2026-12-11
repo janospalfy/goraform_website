@@ -24,7 +24,7 @@ const pageContent = {
 const manufacturingDetails = {
   hu: [
     {
-      title: 'Gyártástechnológiai háttér',
+      title: 'Gyártás\u00ADtechnológiai háttér',
       text: 'Az elemek méretpontosságát sík- és csőlézeres vágással, minősített hegesztéssel és nagy teherbírású csavarkötésekkel biztosítjuk. A gyári előszerelésnek és kalibrációnak köszönhetően a modulok a helyszínen utánigazítás és helyszíni alakítás nélkül, pontosan illeszkednek egymáshoz.',
     },
     {
