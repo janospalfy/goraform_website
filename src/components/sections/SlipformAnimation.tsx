@@ -31,13 +31,27 @@ function SlipformAnimation() {
       '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
       () => {
         const section = product.closest('.technology');
-        let scrollDistance = product.offsetHeight - stage.offsetHeight;
         // Keep the core vertically centered as the illustration scales.
         const stickyTop = () =>
           Math.max(
             0,
             window.innerHeight - 770 + (943 - stage.offsetWidth) * 0.375,
           );
+        // The illustration must be fully faded out once the team section's
+        // bottom edge reaches the bottom of the viewport.
+        const measureScrollDistance = () => {
+          const maxDistance = product.offsetHeight - stage.offsetHeight;
+          const team = section?.parentElement?.querySelector('.team');
+          if (!team) return maxDistance;
+          const start =
+            product.getBoundingClientRect().top + window.scrollY - stickyTop();
+          const end =
+            team.getBoundingClientRect().bottom +
+            window.scrollY -
+            window.innerHeight;
+          return Math.max(400, Math.min(maxDistance, end - start));
+        };
+        let scrollDistance = measureScrollDistance();
         const finalY = () =>
           Math.max(
             -600,
@@ -74,7 +88,7 @@ function SlipformAnimation() {
           .delayedCall(0.15, () => {
             // Accordion expansion must not change the animation's scroll range.
             if (!section?.querySelector('.accordion.is-open')) {
-              scrollDistance = product.offsetHeight - stage.offsetHeight;
+              scrollDistance = measureScrollDistance();
             }
             ScrollTrigger.refresh();
           })
