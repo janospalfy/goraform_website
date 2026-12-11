@@ -85,7 +85,7 @@ PHPMailer, not the Node server. The Vercel demo and local development continue
 using the Node API.
 
 1. Confirm with Rackhost that the package supports PHP 8.2 or newer, the
-   OpenSSL extension, Apache `.htaccess` with `mod_rewrite`, `mod_dir`,
+   OpenSSL extension, Apache 2.4 `.htaccess` with `mod_rewrite`, `mod_dir`, `mod_alias`,
    `mod_env`, permission to override `Options` and `DirectorySlash`, and
    outbound SMTP. Confirm the domain's actual document root and a directory
    outside **all** publicly served document roots that PHP can read and write, including
@@ -168,9 +168,18 @@ using the Node API.
    Rackhost SMTP delivery must be verified on the chosen hosting package; they
    are not established by the local build.
 
+Point `goraform.com`, `www.goraform.com`, `goraform.hu` and
+`www.goraform.hu` to this hosting site and enable HTTPS certificates for all
+four hostnames. The included `.htaccess` redirects the three aliases to
+`https://goraform.com`, retaining the path, query and request method. Enable
+HTTP-to-HTTPS redirection for the primary domain in Rackhost's hosting settings;
+the `.htaccess` does not assume how Rackhost handles TLS behind a proxy. Verify
+all redirects on the actual host, including a direct HTTPS visit to each alias.
+Changing website DNS must not change the `.hu` domain's mail (MX) records.
+
 ## Search indexing
 
-The canonical site URL is `https://goraform.hu`. The site is available in
+The canonical site URL is `https://goraform.com`. The site is available in
 Hungarian, English and Vietnamese; `/en` and `/en/manufacturing` are the English
 home and manufacturing pages, and `/vi` and `/vi/san-xuat` are their Vietnamese
 counterparts. On the root URL, the browser language selects the initial
@@ -193,7 +202,7 @@ replace it with approved content for useful search results. Have qualified
 counsel review the English and Vietnamese privacy and cookie notice translations
 before publishing. After
 deploying to the canonical domain, verify it in Google Search Console and submit
-`https://goraform.hu/sitemap.xml`. Indexing and ranking are not guaranteed.
+`https://goraform.com/sitemap.xml`. Indexing and ranking are not guaranteed.
 
 The `/adatkezeles` privacy page is noindex and has outstanding legal details.
 Complete and review those details with qualified counsel before using the

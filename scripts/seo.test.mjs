@@ -11,7 +11,14 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
     (match) => match[1],
   );
   assert.ok(urls.length > 0);
-  assert.ok(!urls.includes('https://goraform.hu/referenciak'));
+  assert.ok(!urls.includes('https://goraform.com/referenciak'));
+  assert.ok(
+    urls.every((url) => new URL(url).origin === 'https://goraform.com'),
+  );
+  assert.match(
+    await readFile('dist/robots.txt', 'utf8'),
+    /^Sitemap: https:\/\/goraform\.com\/sitemap\.xml$/m,
+  );
   const titles = new Set();
   const descriptions = new Set();
   const alternateGroups = [
@@ -20,7 +27,7 @@ test('sitemap pages have matching, unique indexable metadata', async () => {
   ];
   const socialPreviewUrl = new URL(
     '/social-preview.png',
-    process.env.SOCIAL_PREVIEW_ORIGIN ?? 'https://goraform.hu',
+    process.env.SOCIAL_PREVIEW_ORIGIN ?? 'https://goraform.com',
   ).href;
   const image = await readFile('dist/social-preview.png');
   assert.deepEqual(
@@ -110,7 +117,7 @@ test('privacy pages have three localized alternates and remain noindex', async (
     for (const [language, route] of Object.entries(routes)) {
       assert.ok(
         html.includes(
-          `<link rel="alternate" hreflang="${language}" href="https://goraform.hu${route}" />`,
+          `<link rel="alternate" hreflang="${language}" href="https://goraform.com${route}" />`,
         ),
       );
     }

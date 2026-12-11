@@ -8,7 +8,7 @@ export interface PageMeta {
   robots?: string;
 }
 
-export const siteUrl = 'https://goraform.hu';
+export const siteUrl = 'https://goraform.com';
 
 export const pageMeta: Record<string, PageMeta> = {
   '/': {

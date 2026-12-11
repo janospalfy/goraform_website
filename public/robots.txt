@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://goraform.hu/sitemap.xml
+Sitemap: https://goraform.com/sitemap.xml
