@@ -17,6 +17,7 @@
     "test:contact:php": "node --test scripts/contact-php.test.mjs",
     "test:seo": "node --test scripts/seo.test.mjs",
     "test:language": "node --test scripts/language.test.mjs",
+    "test:analytics": "node --test scripts/analytics.test.mjs",
     "test:styles": "npm run build && node --test scripts/styles.test.mjs",
     "preview": "vite preview"
   },

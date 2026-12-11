@@ -208,7 +208,9 @@ button. A previously dismissed informational notice does not count as consent.
 Google Analytics is disabled unless `VITE_GOOGLE_ANALYTICS_ID` is set to a valid
 GA4 measurement ID and the visitor accepts analytics. The Google tag loads
 only after consent; rejecting or withdrawing consent disables measurement and
-removes this integration's analytics cookies. A change to the measurement ID
+removes this integration's analytics cookies. Analytics cookies are configured
+to expire after 365 days, but are also removed when the 180-day consent expires.
+A change to the measurement ID
 requires a new choice. Do not insert an independent Google tag or other tracking
 scripts outside this consent gate. Marketing storage is not enabled.
 

@@ -49,7 +49,7 @@ export function enableAnalytics(id: string) {
   }
 
   window.gtag?.('config', id, {
-    cookie_expires: 180 * 24 * 60 * 60,
+    cookie_expires: 365 * 24 * 60 * 60,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
