@@ -38,7 +38,7 @@ function CompanySection() {
                 ? 'Chuyên môn, đảm bảo và an toàn'
                 : isEnglish
                   ? 'Expertise, assurance & safety'
-                  : 'Szakértői Garancia &amp; Biztonság'}
+                  : 'Szakértői Garancia & Biztonság'}
             </h3>
             <p>
               {isVietnamese
