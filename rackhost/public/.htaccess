@@ -2,14 +2,6 @@ Options -Indexes
 DirectorySlash Off
 RewriteEngine On
 
-<If "%{HTTP_HOST} =~ m#(?i)^(www[.])?goraform[.](hu|eu|info|net|org)(:[0-9]+)?$# || %{HTTP_HOST} =~ m#(?i)^www[.]goraform[.]com(:[0-9]+)?$#">
-    Redirect 308 / https://goraform.com/
-</If>
-
-RewriteCond %{HTTP_HOST} ^(www\.)?goraform\.(hu|eu|info|net|org)(?::[0-9]+)?$ [NC,OR]
-RewriteCond %{HTTP_HOST} ^www\.goraform\.com(?::[0-9]+)?$ [NC]
-RewriteRule ^ - [S=2]
-
 RewriteRule ^api/contact/?$ api/contact.php [L]
 RewriteRule ^(gyartas|adatkezeles|en|en/manufacturing|en/privacy|vi|vi/san-xuat|vi/bao-mat)/?$ $1/index.html [L]
 

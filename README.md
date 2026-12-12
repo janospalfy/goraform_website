@@ -85,7 +85,7 @@ PHPMailer, not the Node server. The Vercel demo and local development continue
 using the Node API.
 
 1. Confirm with Rackhost that the package supports PHP 8.2 or newer, the
-   OpenSSL extension, Apache 2.4 `.htaccess` with `mod_rewrite`, `mod_dir`, `mod_alias`,
+   OpenSSL extension, Apache 2.4 `.htaccess` with `mod_rewrite`, `mod_dir`,
    `mod_env`, permission to override `Options` and `DirectorySlash`, and
    outbound SMTP. Confirm the domain's actual document root and a directory
    outside **all** publicly served document roots that PHP can read and write, including
@@ -169,14 +169,14 @@ using the Node API.
    are not established by the local build.
 
 Point `goraform.com`, `goraform.hu`, `goraform.eu`, `goraform.info`,
-`goraform.net`, `goraform.org` and their `www.` variants to this hosting site
-and enable HTTPS certificates for all hostnames. The included `.htaccess`
-redirects every alias (including `www.goraform.com`) to
-`https://goraform.com`, retaining the path, query and request method. Enable
-HTTP-to-HTTPS redirection for the primary domain in Rackhost's hosting settings;
-the `.htaccess` does not assume how Rackhost handles TLS behind a proxy. Verify
-all redirects on the actual host, including a direct HTTPS visit to each alias.
-Changing website DNS must not change the `.hu` domain's mail (MX) records.
+`goraform.net`, `goraform.org` and their `www.` variants to the same hosting
+site and document root, and enable HTTPS certificates for all hostnames. The
+included `.htaccess` does not redirect between domains. Enable HTTP-to-HTTPS
+redirection for each domain in Rackhost's hosting settings; the `.htaccess`
+does not assume how Rackhost handles TLS behind a proxy. Verify direct HTTPS
+visits and page routes on each hostname without cross-domain redirects. The
+pages' canonical URLs continue to use `https://goraform.com`. Changing website
+DNS must not change the `.hu` domain's mail (MX) records.
 
 ## Search indexing
 
