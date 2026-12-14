@@ -1,4 +1,3 @@
-import { Fragment } from 'react';
 import ContactSection from '../components/sections/ContactSection';
 import { assets } from '../lib/assets';
 import { getLanguage } from '../lib/language';
@@ -117,32 +116,37 @@ function Subpage() {
 
       <section className="subpage-content section">
         <div className="container">
-          <p className="eyebrow">{content.eyebrow}</p>
-
-          {[details.slice(0, 2), details.slice(2)].map((row, index) => (
-            <Fragment key={index}>
-              <div
-                className={`subpage-details subpage-details--row${index + 1}`}
-              >
-                {row.map((feature) => (
+          <div className="subpage-intro">
+            <div className="subpage-intro__text">
+              <p className="eyebrow">{content.eyebrow}</p>
+              <div className="subpage-details subpage-details--stack">
+                {details.slice(0, 2).map((feature) => (
                   <div key={feature.title} className="subpage-detail">
                     <h3>{feature.title}</h3>
                     <p>{feature.text}</p>
                   </div>
                 ))}
               </div>
-              {index === 0 && (
-                <div className="subpage-photos" aria-hidden="true">
-                  <div className="subpage-photos__card subpage-photos__card--left">
-                    <img src={assets.strabag01Left} alt="" loading="lazy" />
-                  </div>
-                  <div className="subpage-photos__card subpage-photos__card--right">
-                    <img src={assets.strabag01Right} alt="" loading="lazy" />
-                  </div>
-                </div>
-              )}
-            </Fragment>
-          ))}
+            </div>
+            <div className="subpage-intro__photo" aria-hidden="true">
+              <img
+                src={assets.manufacturingPhoto}
+                alt=""
+                width="475"
+                height="672"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="subpage-details subpage-details--row2">
+            {details.slice(2).map((feature) => (
+              <div key={feature.title} className="subpage-detail">
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <aside className="manufacturing-highlight">

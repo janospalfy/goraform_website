@@ -2124,10 +2124,6 @@ h2 {
   margin-bottom: 110px;
 }
 
-.subpage-details--row1 {
-  grid-template-columns: minmax(0, 616fr) minmax(0, 613fr);
-}
-
 .subpage-details--row2 {
   margin-bottom: 112px;
   grid-template-columns: minmax(0, 634fr) minmax(0, 606fr);
@@ -2163,46 +2159,41 @@ h2 {
   line-height: 1.35;
 }
 
-.subpage-photos {
+.subpage-intro {
   display: grid;
-  grid-template-columns: 1078fr 580fr;
-  gap: 12px;
-  width: min(1670px, calc(100vw - 30px));
-  margin: 0 0 112px 50%;
-  transform: translateX(-50%);
+  grid-template-columns: minmax(0, 606fr) minmax(0, 475fr);
+  justify-content: space-between;
+  gap: 48px 157px;
+  margin-bottom: 110px;
 }
 
-.subpage-photos__card {
-  position: relative;
+.subpage-intro .eyebrow {
+  margin-bottom: 50px;
+}
+
+.subpage-details--stack {
+  grid-template-columns: 1fr;
+  gap: 53px;
+  margin-bottom: 0;
+}
+
+.subpage-details--stack .subpage-detail:nth-child(2) h3 {
+  max-width: 409px;
+}
+
+.subpage-intro__photo {
+  align-self: start;
+  aspect-ratio: 475 / 672;
   overflow: hidden;
   border-radius: 20px;
 }
 
-.subpage-photos__card--left {
-  aspect-ratio: 1078 / 470;
-}
-
-.subpage-photos__card--right {
-  aspect-ratio: 580 / 470;
-}
-
-.subpage-photos__card img {
-  position: absolute;
+.subpage-intro__photo img {
+  display: block;
+  width: 100%;
+  height: 125.64%;
   max-width: none;
-}
-
-.subpage-photos__card--left img {
-  top: -49.42%;
-  left: -2.64%;
-  width: 158.26%;
-  height: 204.18%;
-}
-
-.subpage-photos__card--right img {
-  top: -8.09%;
-  left: -11.45%;
-  width: 168.58%;
-  height: 117.02%;
+  margin-top: -19.52%;
 }
 
 .manufacturing-highlight {
@@ -2851,7 +2842,6 @@ h2 {
   }
 
   .subpage-details,
-  .subpage-details--row1,
   .subpage-details--row2 {
     grid-template-columns: 1fr;
     gap: 48px;
@@ -2866,21 +2856,17 @@ h2 {
     font-size: 16px;
   }
 
-  .subpage-photos {
+  .subpage-details--stack {
+    margin-bottom: 0;
+  }
+
+  .subpage-intro {
     grid-template-columns: 1fr;
-    width: calc(100vw - 40px);
     margin-bottom: 64px;
   }
 
-  .subpage-photos__card--right {
-    aspect-ratio: 1078 / 470;
-  }
-
-  .subpage-photos__card--right img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .subpage-intro__photo {
+    max-width: 475px;
   }
 }
 
