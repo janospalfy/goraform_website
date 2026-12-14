@@ -129,9 +129,23 @@ function PartnersSection() {
         </div>
         <div className="partners__grid">
           {partners[language].map((partner) => (
-            <a className="partner-card" href={partner.href} key={partner.name}>
+            <a
+              className="partner-card"
+              href={partner.href}
+              key={partner.name}
+              target="_blank"
+              rel="noopener"
+            >
               <h3>{partner.name}</h3>
               <p>{partner.specialty}</p>
+              <span className="sr-only">
+                {' '}
+                {language === 'vi'
+                  ? '(mở trong thẻ mới)'
+                  : isEnglish
+                    ? '(opens in a new tab)'
+                    : '(új lapon nyílik meg)'}
+              </span>
             </a>
           ))}
         </div>
