@@ -189,17 +189,19 @@ function SlipformAnimation() {
           }
         >
           <defs>
-            <linearGradient
+            <pattern
               id={`${clipId}-concrete`}
-              x1="0"
-              x2="1"
-              y1="0"
-              y2="0"
+              patternUnits="userSpaceOnUse"
+              width="200"
+              height="200"
             >
-              <stop offset="0" stopColor="#82958c" />
-              <stop offset="0.5" stopColor="#bdddd0" />
-              <stop offset="1" stopColor="#667770" />
-            </linearGradient>
+              <image
+                href={assets.concreteTexture}
+                width="200"
+                height="200"
+                preserveAspectRatio="none"
+              />
+            </pattern>
             <clipPath id={clipId}>
               <rect
                 ref={coreRevealRef}

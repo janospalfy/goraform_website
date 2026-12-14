@@ -9,6 +9,7 @@ import featureCard from '../assets/figma/feature-card.svg';
 import featureIcon from '../assets/figma/feature-icon.svg';
 import heroBackground from '../assets/figma/hero-background.svg';
 import goraformLogo from '../assets/figma/goraform_logo.svg';
+import concreteTexture from '../assets/figma/concrete-texture.webp';
 import goraformSlipform from '../assets/figma/goraform-slipform-optimized.png';
 import mobileDropdownIcon from '../assets/figma/mobile-dropdown-icon.svg';
 import mobileLinework from '../assets/figma/mobile-linework.svg';
@@ -47,6 +48,7 @@ export const assets = {
   featureIcon,
   heroBackground,
   goraformLogo,
+  concreteTexture,
   goraformSlipform,
   mobileDropdownIcon,
   mobileLinework,
