@@ -29,6 +29,9 @@ function SlipformAnimation() {
     const media = gsap.matchMedia();
     media.add('(min-width: 901px)', () => {
       const section = product.closest('.technology');
+      const partners = section?.parentElement?.querySelector('.partners');
+      const team = section?.parentElement?.querySelector('.team');
+      const photo = section?.parentElement?.querySelector('.team-photo');
       // Keep the start reachable even when the viewport is very tall.
       const stickyTop = () =>
         Math.min(
@@ -41,18 +44,20 @@ function SlipformAnimation() {
             product.getBoundingClientRect().top + window.scrollY - 400,
           ),
         );
-      // Very tall viewports need scroll distance even if the team is already visible.
-      const measureScrollDistance = () => {
-        const maxDistance = product.offsetHeight - stage.offsetHeight;
-        const team = section?.parentElement?.querySelector('.team');
-        if (!team) return maxDistance;
+      const targetScrollDistance = () => {
+        if (!partners) return product.offsetHeight - stage.offsetHeight;
         const start =
           product.getBoundingClientRect().top + window.scrollY - stickyTop();
-        const end =
-          team.getBoundingClientRect().bottom +
+        const partnersEnter =
+          partners.getBoundingClientRect().top +
           window.scrollY -
           window.innerHeight;
-        return Math.max(900, Math.min(maxDistance, end - start));
+        return Math.max(900, partnersEnter - start);
+      };
+
+      const measureScrollDistance = () => {
+        const maxDistance = product.offsetHeight - stage.offsetHeight;
+        return Math.min(maxDistance, targetScrollDistance());
       };
       let scrollDistance = measureScrollDistance();
       const finalY = () =>
@@ -84,8 +89,26 @@ function SlipformAnimation() {
           { attr: { y: 650 } },
           { attr: { y: () => 350 + finalY() } },
           0,
-        )
-        .fromTo(stage, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.84);
+        );
+
+      if (photo && partners) {
+        gsap.fromTo(
+          stage,
+          { opacity: 1 },
+          {
+            opacity: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: photo,
+              start: 'top bottom',
+              endTrigger: partners,
+              end: 'top bottom',
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
 
       const refresh = gsap
         .delayedCall(0.15, () => {
@@ -98,6 +121,10 @@ function SlipformAnimation() {
         .pause();
       const updateStickyTop = () => {
         stage.style.setProperty('--slipform-sticky-top', `${stickyTop()}px`);
+        product.style.setProperty(
+          '--slipform-min-height',
+          `${Math.ceil(targetScrollDistance() + stage.offsetHeight)}px`,
+        );
         refresh.restart(true);
       };
       window.addEventListener('resize', updateStickyTop);
@@ -124,6 +151,8 @@ function SlipformAnimation() {
             })
           : null;
       if (section) sectionObserver?.observe(section);
+      if (team) sectionObserver?.observe(team);
+      if (photo) sectionObserver?.observe(photo);
       stageObserver?.observe(stage);
       updateStickyTop();
 
@@ -136,6 +165,7 @@ function SlipformAnimation() {
         sectionObserver?.disconnect();
         stageObserver?.disconnect();
         stage.style.removeProperty('--slipform-sticky-top');
+        product.style.removeProperty('--slipform-min-height');
         refresh.kill();
       };
     });

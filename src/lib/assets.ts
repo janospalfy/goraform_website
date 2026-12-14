@@ -26,8 +26,7 @@ import sectionShape from '../assets/figma/section-shape.svg';
 import teamPlaceholder from '../assets/figma/rectangle5610.svg';
 import strabag01Left from '../assets/figma/strabag-01-left.webp';
 import strabag01Right from '../assets/figma/strabag-01-right.webp';
-import strabag045 from '../assets/figma/strabag-04-5.webp';
-import strabag046 from '../assets/figma/strabag-04-6.webp';
+import strabag044 from '../assets/figma/strabag-04-4.webp';
 import strabag02 from '../assets/figma/strabag-02.webp';
 import shapeUnion from '../assets/figma/shape-union.svg';
 
@@ -62,6 +61,5 @@ export const assets = {
   strabag01Left,
   strabag01Right,
   strabag02,
-  strabag045,
-  strabag046,
+  strabag044,
 };

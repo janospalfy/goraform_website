@@ -8,7 +8,7 @@ const partners = {
       specialty: 'Magasépítés & Teljes Generálkivitelezés',
     },
     { name: 'Maksa Márta', specialty: 'Betontechnológus' },
-    { name: 'RAIV Hydraulics', specialty: 'Hidraulikai és Emeléstechnika' },
+    { name: 'RAJIV Hydraulics', specialty: 'Hidraulikai és Emeléstechnika' },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Cső-, síklézer és hajlításos megmunkálás',
@@ -21,7 +21,10 @@ const partners = {
       specialty: 'Building construction & general contracting',
     },
     { name: 'Márta Maksa', specialty: 'Concrete technology' },
-    { name: 'RAIV Hydraulics', specialty: 'Hydraulics and lifting technology' },
+    {
+      name: 'RAJIV Hydraulics',
+      specialty: 'Hydraulics and lifting technology',
+    },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Tube and sheet laser cutting and bending',
@@ -34,7 +37,7 @@ const partners = {
   vi: [
     { name: 'STRATOS Zrt.', specialty: 'Xây dựng cao tầng và tổng thầu' },
     { name: 'Maksa Márta', specialty: 'Chuyên gia công nghệ bê tông' },
-    { name: 'RAIV Hydraulics', specialty: 'Thủy lực và công nghệ nâng' },
+    { name: 'RAJIV Hydraulics', specialty: 'Thủy lực và công nghệ nâng' },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Cắt laser ống, tấm và gia công uốn',

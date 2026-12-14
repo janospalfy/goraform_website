@@ -3616,13 +3616,14 @@ h2 {
 
   .technology__product {
     z-index: 1;
-    height: calc(100% + 400px + 100vh);
+    height: max(calc(100% + 400px + 100vh), var(--slipform-min-height, 0px));
     overflow: visible;
   }
 
   .technical-card,
   .company > .container,
   .team > .container,
+  .team-photo,
   .partners > .container {
     position: relative;
     z-index: 2;
@@ -3821,45 +3822,20 @@ html[lang='vi'] .site-footer p {
   line-height: 1.5;
 }
 
-.photo-carousel {
-  overflow: hidden;
-  contain: paint;
-  padding-block: 4px 0;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.photo-carousel.is-dragging {
-  cursor: grabbing;
-}
-
-.photo-carousel__track {
-  position: relative;
-  display: flex;
-  gap: 10px;
-  width: max-content;
-  will-change: transform;
-}
-
-.photo-carousel__slide {
-  position: relative;
-  flex: 0 0 auto;
-  width: min(660px, 80vw);
-  aspect-ratio: 660 / 467;
+.team-photo {
+  aspect-ratio: 1244 / 608;
   overflow: hidden;
   border-radius: 10px;
 }
 
-.photo-carousel__slide img {
-  position: absolute;
-  max-width: none;
-  pointer-events: none;
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 1320px) {
-  .photo-carousel {
-    padding-bottom: 84px;
+  .team-photo {
+    margin-bottom: 84px;
   }
 }
