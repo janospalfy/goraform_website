@@ -1633,6 +1633,54 @@ h2 {
   line-height: 1.2;
 }
 
+.partner-card__logo {
+  position: relative;
+  flex-shrink: 0;
+  width: min(100%, 200px);
+  overflow: hidden;
+}
+
+.partner-card__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.partner-card__logo--stratos {
+  width: min(100%, 176px);
+  aspect-ratio: 176 / 66;
+}
+
+.partner-card__logo--stratos img {
+  opacity: 0.85;
+}
+
+.partner-card__logo--maksa {
+  aspect-ratio: 200 / 70;
+}
+
+.partner-card__logo--maksa img {
+  position: absolute;
+  top: 0.31%;
+  left: 0;
+  height: 134.59%;
+  object-fit: fill;
+}
+
+.partner-card__logo--rajiv {
+  width: min(100%, 196px);
+  aspect-ratio: 196 / 56;
+}
+
+.partner-card__logo--lezer-trio {
+  aspect-ratio: 200 / 67;
+}
+
+.partner-card__logo--sos-gaz {
+  width: min(100%, 192px);
+  aspect-ratio: 192 / 30;
+}
+
 .partner-card p {
   margin-bottom: 0;
   font-size: 16px;

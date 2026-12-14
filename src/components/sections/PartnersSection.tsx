@@ -1,12 +1,32 @@
 import { assets } from '../../lib/assets';
 import { getLanguage } from '../../lib/language';
 
-const partnerLinks = {
-  stratos: 'https://www.stratos.hu/hu',
-  maksa: 'https://betontechnologia.hu/',
-  rajiv: 'https://rajivhydraulics.com/',
-  lezerTrio: 'https://lezertrio.hu/hu',
-  sosGaz: 'https://sosgaznonstop.hu/',
+const partnerDetails = {
+  stratos: {
+    href: 'https://www.stratos.hu/hu',
+    logo: assets.partnerStratos,
+    logoClass: 'stratos',
+  },
+  maksa: {
+    href: 'https://betontechnologia.hu/',
+    logo: assets.partnerMaksa,
+    logoClass: 'maksa',
+  },
+  rajiv: {
+    href: 'https://rajivhydraulics.com/',
+    logo: assets.partnerRajiv,
+    logoClass: 'rajiv',
+  },
+  lezerTrio: {
+    href: 'https://lezertrio.hu/hu',
+    logo: assets.partnerLezerTrio,
+    logoClass: 'lezer-trio',
+  },
+  sosGaz: {
+    href: 'https://sosgaznonstop.hu/',
+    logo: assets.partnerSosGaz,
+    logoClass: 'sos-gaz',
+  },
 };
 
 const partners = {
@@ -14,81 +34,81 @@ const partners = {
     {
       name: 'STRATOS Zrt.',
       specialty: 'Magasépítés & Teljes Generálkivitelezés',
-      href: partnerLinks.stratos,
+      ...partnerDetails.stratos,
     },
     {
       name: 'Maksa Márta',
       specialty: 'Betontechnológus',
-      href: partnerLinks.maksa,
+      ...partnerDetails.maksa,
     },
     {
       name: 'RAJIV Hydraulics',
       specialty: 'Hidraulikai és Emeléstechnika',
-      href: partnerLinks.rajiv,
+      ...partnerDetails.rajiv,
     },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Cső-, síklézer és hajlításos megmunkálás',
-      href: partnerLinks.lezerTrio,
+      ...partnerDetails.lezerTrio,
     },
     {
       name: 'SOS-Gáz Nonstop Kft.',
       specialty: 'Védőgáz és Hegesztéstechnika',
-      href: partnerLinks.sosGaz,
+      ...partnerDetails.sosGaz,
     },
   ],
   en: [
     {
       name: 'STRATOS Zrt.',
       specialty: 'Building construction & general contracting',
-      href: partnerLinks.stratos,
+      ...partnerDetails.stratos,
     },
     {
       name: 'Márta Maksa',
       specialty: 'Concrete technology',
-      href: partnerLinks.maksa,
+      ...partnerDetails.maksa,
     },
     {
       name: 'RAJIV Hydraulics',
       specialty: 'Hydraulics and lifting technology',
-      href: partnerLinks.rajiv,
+      ...partnerDetails.rajiv,
     },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Tube and sheet laser cutting and bending',
-      href: partnerLinks.lezerTrio,
+      ...partnerDetails.lezerTrio,
     },
     {
       name: 'SOS-Gáz Nonstop Kft.',
       specialty: 'Shielding gas and welding technology',
-      href: partnerLinks.sosGaz,
+      ...partnerDetails.sosGaz,
     },
   ],
   vi: [
     {
       name: 'STRATOS Zrt.',
       specialty: 'Xây dựng cao tầng và tổng thầu',
-      href: partnerLinks.stratos,
+      ...partnerDetails.stratos,
     },
     {
       name: 'Maksa Márta',
       specialty: 'Chuyên gia công nghệ bê tông',
-      href: partnerLinks.maksa,
+      ...partnerDetails.maksa,
     },
     {
       name: 'RAJIV Hydraulics',
       specialty: 'Thủy lực và công nghệ nâng',
-      href: partnerLinks.rajiv,
+      ...partnerDetails.rajiv,
     },
     {
       name: 'Lézer Trio Kft.',
       specialty: 'Cắt laser ống, tấm và gia công uốn',
-      href: partnerLinks.lezerTrio,
+      ...partnerDetails.lezerTrio,
     },
     {
       name: 'SOS-Gáz Nonstop Kft.',
       specialty: 'Khí bảo vệ và công nghệ hàn',
-      href: partnerLinks.sosGaz,
+      ...partnerDetails.sosGaz,
     },
   ],
 };
@@ -136,7 +156,11 @@ function PartnersSection() {
               target="_blank"
               rel="noopener"
             >
-              <h3>{partner.name}</h3>
+              <h3
+                className={`partner-card__logo partner-card__logo--${partner.logoClass}`}
+              >
+                <img src={partner.logo} alt={partner.name} loading="lazy" />
+              </h3>
               <p>{partner.specialty}</p>
               <span className="sr-only">
                 {' '}

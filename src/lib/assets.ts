@@ -17,6 +17,11 @@ import mobileContactSymbol from '../assets/figma/mobile-contact-symbol.svg';
 import mobileTeamPlaceholder from '../assets/figma/mobile-form-field.svg';
 import arrowIcon from '../assets/figma/arrow-icon.svg';
 import partnerSymbol from '../assets/figma/partner-symbol.svg';
+import partnerStratos from '../assets/figma/partner-stratos.webp';
+import partnerMaksa from '../assets/figma/partner-maksa.webp';
+import partnerRajiv from '../assets/figma/partner-rajiv.webp';
+import partnerLezerTrio from '../assets/figma/partner-lezer-trio.webp';
+import partnerSosGaz from '../assets/figma/partner-sos-gaz.webp';
 import portraitForizsDaniel from '../assets/figma/portrait-forizs-daniel.png';
 import portraitHeviziGabor from '../assets/figma/portrait-hevizi-gabor.png';
 import portraitNguyenTrongHoangNguyen from '../assets/figma/portrait-nguyen-trong-hoang-nguyen.png';
@@ -50,6 +55,11 @@ export const assets = {
   mobileTeamPlaceholder,
   arrowIcon,
   partnerSymbol,
+  partnerStratos,
+  partnerMaksa,
+  partnerRajiv,
+  partnerLezerTrio,
+  partnerSosGaz,
   portraitForizsDaniel,
   portraitHeviziGabor,
   portraitNguyenTrongHoangNguyen,
