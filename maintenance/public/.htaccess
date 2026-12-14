@@ -1,0 +1,13 @@
+Options -Indexes
+RewriteEngine On
+
+# Preserve the original encoded path when redirecting to the canonical domain.
+RewriteCond %{HTTP_HOST} ^(www\.goraform\.com|(www\.)?goraform\.(hu|eu|info|net|org))(:[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} "^[^[:space:]]+[[:space:]]+(/[^?[:space:]]*)"
+RewriteRule ^ https://goraform.com%1 [R=301,L,NE]
+
+RewriteRule ^(?:index\.html)?$ - [L]
+RewriteRule ^assets/ - [L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [F,L]
+RewriteRule ^ /index.html [L]

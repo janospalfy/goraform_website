@@ -7,6 +7,7 @@
     "dev": "vite",
     "api:dev": "npm run build:server && node --env-file-if-exists=.env.local dist-server/server/index.js",
     "build": "tsc -b && npm run build:server && vite build",
+    "build:maintenance": "vite build maintenance --outDir dist --emptyOutDir=false",
     "build:server": "tsc -p tsconfig.server.json",
     "typecheck": "tsc -b --pretty && tsc -p tsconfig.server.json --noEmit --pretty",
     "lint": "eslint .",

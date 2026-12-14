@@ -38,6 +38,18 @@ npm run api:dev
 The Vite development server proxies `/api` requests to the local Node server on
 port `3001`. `PORT` can override the API server port.
 
+## Temporary holding page
+
+The standalone Hungarian holding page is in `maintenance/`. Build it with
+`npm run build:maintenance`; only the contents of `maintenance/dist` are
+needed for this page. Verify the output directory is empty before building,
+as the build does not delete old files. Also verify the deployment target
+contains no old application files before publishing it. The page uses a
+`mailto:` link, not the contact API. Publishing the full site is a separate
+deployment. Include the hidden `.htaccess` file: it redirects the other
+Goraform domains to `goraform.com` and serves the holding page for all paths
+except its own assets; other existing directories are denied.
+
 ## Contact form and email configuration
 
 The contact form is displayed without client-side configuration. If email
