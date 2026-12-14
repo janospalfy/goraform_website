@@ -3040,10 +3040,6 @@ h2 {
     transition: none;
   }
 
-  .technology__product-stage {
-    position: static;
-  }
-
   .page-loader,
   .page-loader__symbol span {
     animation: none;
@@ -3613,7 +3609,7 @@ h2 {
   }
 }
 
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 901px) {
   .technology > .scroll-reveal.is-visible {
     transform: none;
   }

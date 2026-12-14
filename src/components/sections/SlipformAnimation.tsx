@@ -27,116 +27,118 @@ function SlipformAnimation() {
     }
 
     const media = gsap.matchMedia();
-    media.add(
-      '(min-width: 901px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const section = product.closest('.technology');
-        // Keep the core vertically centered as the illustration scales.
-        const stickyTop = () =>
+    media.add('(min-width: 901px)', () => {
+      const section = product.closest('.technology');
+      // Keep the start reachable even when the viewport is very tall.
+      const stickyTop = () =>
+        Math.min(
           Math.max(
             0,
             window.innerHeight - 770 + (943 - stage.offsetWidth) * 0.375,
-          );
-        // The illustration must be fully faded out once the team section's
-        // bottom edge reaches the bottom of the viewport.
-        const measureScrollDistance = () => {
-          const maxDistance = product.offsetHeight - stage.offsetHeight;
-          const team = section?.parentElement?.querySelector('.team');
-          if (!team) return maxDistance;
-          const start =
-            product.getBoundingClientRect().top + window.scrollY - stickyTop();
-          const end =
-            team.getBoundingClientRect().bottom +
-            window.scrollY -
-            window.innerHeight;
-          return Math.max(400, Math.min(maxDistance, end - start));
-        };
-        let scrollDistance = measureScrollDistance();
-        const finalY = () =>
+          ),
           Math.max(
-            -600,
-            Math.min(250, ((100 - stickyTop()) * 1600) / stage.offsetWidth),
-          );
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: product,
-            start: () => `top ${stickyTop()}px`,
-            end: () => `+=${scrollDistance}`,
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-          defaults: { ease: 'none', duration: 1 },
-        });
-
-        timeline
-          .fromTo(formwork, { attr: { y: 300 } }, { attr: { y: finalY } }, 0)
-          .fromTo(
-            coreReveal,
-            { attr: { y: 650, height: 550 } },
-            { attr: { y: () => 350 + finalY(), height: () => 850 - finalY() } },
             0,
-          )
-          .fromTo(
-            freshConcrete,
-            { attr: { y: 650 } },
-            { attr: { y: () => 350 + finalY() } },
-            0,
-          )
-          .fromTo(stage, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.84);
+            product.getBoundingClientRect().top + window.scrollY - 400,
+          ),
+        );
+      // Very tall viewports need scroll distance even if the team is already visible.
+      const measureScrollDistance = () => {
+        const maxDistance = product.offsetHeight - stage.offsetHeight;
+        const team = section?.parentElement?.querySelector('.team');
+        if (!team) return maxDistance;
+        const start =
+          product.getBoundingClientRect().top + window.scrollY - stickyTop();
+        const end =
+          team.getBoundingClientRect().bottom +
+          window.scrollY -
+          window.innerHeight;
+        return Math.max(900, Math.min(maxDistance, end - start));
+      };
+      let scrollDistance = measureScrollDistance();
+      const finalY = () =>
+        Math.max(
+          -600,
+          Math.min(250, ((100 - stickyTop()) * 1600) / stage.offsetWidth),
+        );
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: product,
+          start: () => `top ${stickyTop()}px`,
+          end: () => `+=${scrollDistance}`,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+        defaults: { ease: 'none', duration: 1 },
+      });
 
-        const refresh = gsap
-          .delayedCall(0.15, () => {
-            // Accordion expansion must not change the animation's scroll range.
-            if (!section?.querySelector('.accordion.is-open')) {
-              scrollDistance = measureScrollDistance();
-            }
-            ScrollTrigger.refresh();
-          })
-          .pause();
-        const updateStickyTop = () => {
-          stage.style.setProperty('--slipform-sticky-top', `${stickyTop()}px`);
-          refresh.restart(true);
-        };
-        window.addEventListener('resize', updateStickyTop);
-        const revealContainer = product.closest<HTMLElement>('.container');
-        const refreshAfterReveal = (event: TransitionEvent) => {
-          if (
-            event.target === revealContainer &&
-            event.propertyName === 'transform'
-          ) {
-            refresh.restart(true);
+      timeline
+        .fromTo(formwork, { attr: { y: 300 } }, { attr: { y: finalY } }, 0)
+        .fromTo(
+          coreReveal,
+          { attr: { y: 650, height: 550 } },
+          { attr: { y: () => 350 + finalY(), height: () => 850 - finalY() } },
+          0,
+        )
+        .fromTo(
+          freshConcrete,
+          { attr: { y: 650 } },
+          { attr: { y: () => 350 + finalY() } },
+          0,
+        )
+        .fromTo(stage, { opacity: 1 }, { opacity: 0, duration: 0.16 }, 0.84);
+
+      const refresh = gsap
+        .delayedCall(0.15, () => {
+          // Accordion expansion must not change the animation's scroll range.
+          if (!section?.querySelector('.accordion.is-open')) {
+            scrollDistance = measureScrollDistance();
           }
-        };
-        revealContainer?.addEventListener('transitionend', refreshAfterReveal);
-        const stageObserver =
-          typeof ResizeObserver !== 'undefined'
-            ? new ResizeObserver(updateStickyTop)
-            : null;
-        const sectionObserver =
-          section && typeof ResizeObserver !== 'undefined'
-            ? new ResizeObserver(() => {
-                if (!section.querySelector('.accordion.is-open')) {
-                  updateStickyTop();
-                }
-              })
-            : null;
-        if (section) sectionObserver?.observe(section);
-        stageObserver?.observe(stage);
-        updateStickyTop();
+          ScrollTrigger.refresh();
+        })
+        .pause();
+      const updateStickyTop = () => {
+        stage.style.setProperty('--slipform-sticky-top', `${stickyTop()}px`);
+        refresh.restart(true);
+      };
+      window.addEventListener('resize', updateStickyTop);
+      const revealContainer = product.closest<HTMLElement>('.container');
+      const refreshAfterReveal = (event: TransitionEvent) => {
+        if (
+          event.target === revealContainer &&
+          event.propertyName === 'transform'
+        ) {
+          refresh.restart(true);
+        }
+      };
+      revealContainer?.addEventListener('transitionend', refreshAfterReveal);
+      const stageObserver =
+        typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(updateStickyTop)
+          : null;
+      const sectionObserver =
+        section && typeof ResizeObserver !== 'undefined'
+          ? new ResizeObserver(() => {
+              if (!section.querySelector('.accordion.is-open')) {
+                updateStickyTop();
+              }
+            })
+          : null;
+      if (section) sectionObserver?.observe(section);
+      stageObserver?.observe(stage);
+      updateStickyTop();
 
-        return () => {
-          window.removeEventListener('resize', updateStickyTop);
-          revealContainer?.removeEventListener(
-            'transitionend',
-            refreshAfterReveal,
-          );
-          sectionObserver?.disconnect();
-          stageObserver?.disconnect();
-          stage.style.removeProperty('--slipform-sticky-top');
-          refresh.kill();
-        };
-      },
-    );
+      return () => {
+        window.removeEventListener('resize', updateStickyTop);
+        revealContainer?.removeEventListener(
+          'transitionend',
+          refreshAfterReveal,
+        );
+        sectionObserver?.disconnect();
+        stageObserver?.disconnect();
+        stage.style.removeProperty('--slipform-sticky-top');
+        refresh.kill();
+      };
+    });
 
     return () => media.revert();
   }, []);
