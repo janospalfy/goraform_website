@@ -13,16 +13,16 @@ function SlipformAnimation() {
   const productRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const coreRevealRef = useRef<SVGRectElement>(null);
-  const freshConcreteRef = useRef<SVGRectElement>(null);
+  const rodCutRef = useRef<SVGRectElement>(null);
   const formworkRef = useRef<SVGImageElement>(null);
 
   useEffect(() => {
     const product = productRef.current;
     const stage = stageRef.current;
     const coreReveal = coreRevealRef.current;
-    const freshConcrete = freshConcreteRef.current;
+    const rodCut = rodCutRef.current;
     const formwork = formworkRef.current;
-    if (!product || !stage || !coreReveal || !freshConcrete || !formwork) {
+    if (!product || !stage || !coreReveal || !rodCut || !formwork) {
       return;
     }
 
@@ -80,14 +80,14 @@ function SlipformAnimation() {
         .fromTo(formwork, { attr: { y: 300 } }, { attr: { y: finalY } }, 0)
         .fromTo(
           coreReveal,
-          { attr: { y: 650, height: 550 } },
-          { attr: { y: () => 350 + finalY(), height: () => 850 - finalY() } },
+          { attr: { y: 690, height: 510 } },
+          { attr: { y: () => 390 + finalY(), height: () => 810 - finalY() } },
           0,
         )
         .fromTo(
-          freshConcrete,
-          { attr: { y: 650 } },
-          { attr: { y: () => 350 + finalY() } },
+          rodCut,
+          { attr: { y: 690, height: 510 } },
+          { attr: { y: () => 390 + finalY(), height: () => 810 - finalY() } },
           0,
         );
 
@@ -189,59 +189,42 @@ function SlipformAnimation() {
           }
         >
           <defs>
-            <pattern
-              id={`${clipId}-concrete`}
-              patternUnits="userSpaceOnUse"
-              width="200"
-              height="200"
+            <mask
+              id={`${clipId}-rod`}
+              maskUnits="userSpaceOnUse"
+              x="0"
+              y="-1000"
+              width="1600"
+              height="3000"
             >
-              <image
-                href={assets.concreteTexture}
-                width="200"
-                height="200"
-                preserveAspectRatio="none"
+              <rect x="0" y="-1000" width="1600" height="3000" fill="#fff" />
+              <rect
+                ref={rodCutRef}
+                x="788"
+                y="690"
+                width="24"
+                height="510"
+                fill="#000"
               />
-            </pattern>
+            </mask>
             <clipPath id={clipId}>
               <rect
                 ref={coreRevealRef}
                 x="740"
-                y="650"
+                y="690"
                 width="101"
-                height="550"
+                height="510"
               />
             </clipPath>
           </defs>
           <g clipPath={`url(#${clipId})`}>
-            <rect
-              x="767"
+            <image
+              href={assets.concreteTexture}
+              x="758.5"
               y="-250"
-              width="66"
-              height="1450"
-              fill={`url(#${clipId}-concrete)`}
-            />
-            <path
-              d="M767 100h66M767 350h66M767 600h66M767 850h66M767 1100h66"
-              fill="none"
-              stroke="#667770"
-              strokeOpacity=".22"
-              strokeWidth="2"
-            />
-            <path
-              d="M745 50h14M751 150h8M745 250h14M751 350h8M745 450h14M751 550h8M745 650h14M751 750h8M745 850h14M751 950h8M745 1050h14M751 1150h8"
-              fill="none"
-              stroke="#0e4243"
-              strokeOpacity=".45"
-              strokeWidth="2"
-            />
-            <rect
-              ref={freshConcreteRef}
-              x="767"
-              y="650"
-              width="66"
-              height="70"
-              fill="#e1eee7"
-              fillOpacity=".45"
+              width="101.7"
+              height="1747.7"
+              preserveAspectRatio="none"
             />
           </g>
           <path
@@ -253,6 +236,7 @@ function SlipformAnimation() {
           />
           <image
             ref={formworkRef}
+            mask={`url(#${clipId}-rod)`}
             href={assets.goraformSlipform}
             x="0"
             y="300"
