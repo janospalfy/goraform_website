@@ -171,12 +171,13 @@ using the Node API.
 Point `goraform.com`, `goraform.hu`, `goraform.eu`, `goraform.info`,
 `goraform.net`, `goraform.org` and their `www.` variants to the same hosting
 site and document root, and enable HTTPS certificates for all hostnames. The
-included `.htaccess` does not redirect between domains. Enable HTTP-to-HTTPS
-redirection for each domain in Rackhost's hosting settings; the `.htaccess`
-does not assume how Rackhost handles TLS behind a proxy. Verify direct HTTPS
-visits and page routes on each hostname without cross-domain redirects. The
-pages' canonical URLs continue to use `https://goraform.com`. Changing website
-DNS must not change the `.hu` domain's mail (MX) records.
+included `.htaccess` redirects the other domains and all `www.` variants to
+`https://goraform.com`, preserving the path and query string. Enable
+HTTP-to-HTTPS redirection for each domain in Rackhost's hosting settings; the
+`.htaccess` does not assume how Rackhost handles TLS behind a proxy. Verify
+HTTPS certificates and redirects for every hostname, including page routes and
+query strings, and verify that the primary domain does not redirect to itself.
+Changing website DNS must not change existing mail records.
 
 ## Search indexing
 

@@ -2,6 +2,11 @@ Options -Indexes
 DirectorySlash Off
 RewriteEngine On
 
+# Preserve the original encoded path when redirecting to the canonical domain.
+RewriteCond %{HTTP_HOST} ^(www\.goraform\.com|(www\.)?goraform\.(hu|eu|info|net|org))(:[0-9]+)?$ [NC]
+RewriteCond %{THE_REQUEST} "^[^[:space:]]+[[:space:]]+(/[^?[:space:]]*)"
+RewriteRule ^ https://goraform.com%1 [R=301,L,NE]
+
 RewriteRule ^api/contact/?$ api/contact.php [L]
 RewriteRule ^(gyartas|adatkezeles|en|en/manufacturing|en/privacy|vi|vi/san-xuat|vi/bao-mat)/?$ $1/index.html [L]
 
