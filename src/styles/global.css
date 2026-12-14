@@ -1611,6 +1611,17 @@ h2 {
   padding: 24px 18px;
   background: rgba(228, 92, 65, 0.1);
   text-align: center;
+  transition: background-color 160ms ease;
+}
+
+.partner-card:focus-visible {
+  background: rgba(228, 92, 65, 0.2);
+}
+
+@media (hover: hover) {
+  .partner-card:hover {
+    background: rgba(228, 92, 65, 0.2);
+  }
 }
 
 .partner-card h3 {
