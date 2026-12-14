@@ -3655,6 +3655,12 @@ h2 {
   }
 }
 
+@media (min-width: 1920px) {
+  .technology__product {
+    left: calc(100% - 401px + min(160px, 50vw - 960px));
+  }
+}
+
 @media (min-width: 801px) and (max-width: 1319px) {
   .hero__card-description {
     gap: clamp(24px, 8vw, 100px);
